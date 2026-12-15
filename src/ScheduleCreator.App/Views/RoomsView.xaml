@@ -1,0 +1,53 @@
+<UserControl x:Class="ScheduleCreator.App.Views.RoomsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <DockPanel Margin="{StaticResource PageMargin}">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ui:Button Content="{l:T 'Додати аудиторію'}" Click="Add_Click" Margin="0" Appearance="Primary">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                </ui:Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{l:T 'Аудиторії'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" ToolTip="{l:T 'Необов’язковий крок. Тут лише список аудиторій і хто в них займається. Аудиторію уроку вказують в одному місці — на вкладці «Навчальний план». Два уроки в одну програма не поставить.'}" />
+            </StackPanel>
+        </DockPanel>
+        <TextBlock x:Name="Full" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="4,4,0,0" />
+        <TextBlock x:Name="NoRoom" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" Margin="4,4,0,0" />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
+            <ui:ToggleSwitch x:Name="AutoRooms" Click="AutoRooms_Click" Content="{l:T 'Підбирати вільну аудиторію урокам, де її не вказано'}" />
+            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Для рядків плану, де аудиторія порожня. Програма ставить будь-яку вільну й змінює її, коли урок переноситься. Спортзал не займає.'}" />
+        </StackPanel>
+        <DataGrid x:Name="Grid" Style="{StaticResource TableGrid}" RowHeight="NaN" MinRowHeight="36" MaxWidth="1200" HorizontalAlignment="Left">
+            <DataGrid.Columns>
+                <app:TextCol Header="{l:T 'Название'}" Path="Name" Width="*" MinWidth="170" Placeholder="{l:T 'Наприклад, Ауд. 5'}" />
+                <app:ListCol Header="{l:T 'Одновременно классов'}" Path="Capacity" Items="{x:Static app:Lists.Capacity}" Width="170"
+                             Tip="{l:T 'Сколько классов или групп могут заниматься здесь одновременно (большой спортзал — 2–3)'}" />
+                <DataGridTemplateColumn Header="{l:T 'Хто тут займається, год'}" Width="1.8*" MinWidth="220">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Margin="8,4" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding Converter={x:Static app:RoomUseConverter.Instance}}"
+                                       ToolTip="{Binding Converter={x:Static app:RoomUseConverter.Instance}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <app:TextCol Header="{l:T 'Примечание'}" Path="Notes" Width="*" MinWidth="170" />
+                <DataGridTemplateColumn Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Style="{StaticResource RowDelete}" Click="Delete_Click">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="Delete24" /></ui:Button.Icon>
+                                </ui:Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

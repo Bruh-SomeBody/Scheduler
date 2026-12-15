@@ -1,0 +1,120 @@
+<UserControl x:Class="ScheduleCreator.App.Views.CurriculumView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <Grid Margin="{StaticResource PageMargin}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="162" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+            <Grid Grid.ColumnSpan="3" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{l:T 'Учебный план'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" ToolTip="{l:T 'Скільки уроків кожного предмета на тиждень у класу, хто їх веде і в якій аудиторії. «Пари»: «Авто» — програма сама намагається ставити по два уроки поспіль, число — рівно стільки пар. «Групи» — клас ділиться навпіл, у другої групи свій учитель.'}" />
+            </StackPanel>
+            </Grid>
+        <DockPanel Grid.Row="1">
+            <Border Style="{StaticResource Panel}" Padding="5">
+                <ListBox x:Name="ClassList" SelectionChanged="ClassList_SelectionChanged" BorderThickness="0" Background="Transparent"
+                         ItemContainerStyle="{StaticResource SoftItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel ToolTip="{Binding Tip}" Background="Transparent" Margin="0,0,8,0">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Text}" FontSize="12" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" />
+                                </DockPanel>
+                                <ProgressBar Value="{Binding Fill, Mode=OneWay}" Maximum="100" Height="3" MinHeight="3" Margin="0,4,0,1" Foreground="{Binding Color}" />
+                                <TextBlock x:Name="N" Text="{Binding Note}" FontSize="11" Foreground="#EF4444" Visibility="Collapsed" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Over}" Value="True"><Setter TargetName="N" Property="Visibility" Value="Visible" /></DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Row="1" Grid.Column="2">
+            <StackPanel DockPanel.Dock="Top">
+                <WrapPanel Margin="0,0,0,4">
+                    <TextBlock x:Name="Header" Style="{StaticResource SectionTitle}" FontSize="20" Margin="0,0,14,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="Summary" Style="{StaticResource Hint}" FontSize="13" VerticalAlignment="Center" />
+                </WrapPanel>
+                <WrapPanel x:Name="Actions" Margin="0,0,0,6">
+                    <ui:Button Content="{l:T 'Добавить предмет'}" Click="Add_Click" Margin="0,0,8,4" Appearance="Primary">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                </ui:Button>
+                    <ui:Button x:Name="AssignButton" Click="Assign_Click" Margin="0,0,8,4"
+                               ToolTip="{l:T 'Заповнює лише порожні рядки цього класу: спершу хто веде предмет у паралелі, потім у найближчих класах, потім у кого предмет позначено. Уже обраних учителів не змінює.'}">
+                        <ui:Button.Icon><ui:SymbolIcon Symbol="Wand24" /></ui:Button.Icon>
+                    </ui:Button>
+                    <ui:Button Content="{l:T 'Взяти план з іншого класу…'}" Click="Copy_Click" Margin="0,0,8,4" >
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Copy24" /></ui:Button.Icon>
+                </ui:Button>
+                    <ui:Button Click="More_Click" Margin="0,0,0,4" Padding="8,5" ToolTip="{l:T 'Ще дії'}">
+                        <ui:SymbolIcon Symbol="MoreHorizontal24" />
+                    </ui:Button>
+                </WrapPanel>
+                <StackPanel x:Name="Swaps" />
+            </StackPanel>
+
+            <Border x:Name="RoomBar" DockPanel.Dock="Bottom" Style="{StaticResource Panel}" Padding="12,8" Margin="0,8,0,0" Visibility="Collapsed">
+                <DockPanel>
+                    <ui:Button DockPanel.Dock="Right" Click="RoomBarClose_Click" Appearance="Transparent" BorderThickness="0" Padding="6" ToolTip="{l:T 'Закрити'}">
+                        <ui:SymbolIcon Symbol="Dismiss24" />
+                    </ui:Button>
+                    <WrapPanel x:Name="RoomBarItems" VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+            <Grid>
+                <DataGrid x:Name="Grid" Style="{StaticResource TableGrid}" RowHeight="NaN" MinRowHeight="36">
+                    <DataGrid.Columns>
+                        <app:PickCol Header="{l:T 'Предмет'}" Path="SubjectId" Kind="Subject" Path2="Group2SubjectId" Kind2="Subject2" Width="2.6*" MinWidth="150" />
+                        <app:PickCol Header="{l:T 'Учитель'}" Path="TeacherId" SubjectPath="SubjectId" Path2="Group2TeacherId" SubjectPath2="Group2SubjectId" Kind="Teacher" Width="1.8*" MinWidth="110" />
+                        <app:PickCol Header="{l:T 'Аудиторія'}" Path="RoomId" Path2="Group2RoomId" Kind="Room" Width="1.1*" MinWidth="104" Tip="{l:T 'Де проходить урок. Після вибору програма запропонує поставити так само в інших класах. Новому рядку вчителя одразу ставиться його звична аудиторія.'}" />
+                        <app:ListCol Header="{l:T 'Часов'}" Path="HoursPerWeek" Items="{x:Static app:Lists.Hours}" Width="70" MinWidth="70" />
+                        <app:ListCol Header="{l:T 'Пари'}" Path="DoubleLessons" Items="{x:Static app:Lists.Pairs}" Choices="True" Width="112" MinWidth="112"
+                                     Tip="{l:T '«Авто» — програма сама намагається ставити пари. Число — рівно стільки пар на тиждень.'}" />
+                        <app:CheckCol Header="{l:T 'Группы'}" Path="IsSplit" Width="70" MinWidth="66"
+                                      Tip="{l:T 'Клас ділиться на дві групи. Предмет, учитель і аудиторія другої групи з’являться другим рядком.'}" />
+                        <DataGridTemplateColumn Header="{l:T 'Разом із'}" Width="92" MinWidth="84">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ui:Button Click="Joint_Click" Content="{Binding Converter={x:Static app:JointNamesConverter.Instance}}" Appearance="Transparent" BorderThickness="0"
+                                               HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="8,4"
+                                               ToolTip="{l:T 'Спільний урок для кількох класів (один учитель, аудиторія й час) або різні уроки різних класів в один час (у 9А IT — у 9Б англійська).'}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Style="{StaticResource RowDelete}" Click="Delete_Click">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="Delete24" /></ui:Button.Icon>
+                                </ui:Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440" Visibility="Collapsed">
+                    <ui:SymbolIcon Symbol="ClipboardTask24" FontSize="42" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock x:Name="EmptyText" Style="{StaticResource Body}" TextAlignment="Center" Margin="0,10,0,0" />
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</UserControl>

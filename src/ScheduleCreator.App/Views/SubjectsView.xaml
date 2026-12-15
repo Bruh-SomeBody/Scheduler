@@ -1,0 +1,112 @@
+<UserControl x:Class="ScheduleCreator.App.Views.SubjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <Grid Margin="{StaticResource PageMargin}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ui:Button Content="{l:T 'Підібрати складність'}" Click="Difficulty_Click" Margin="0,0,8,0" ToolTip="{l:T 'Підібрати складність за назвою предмета'}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Wand24" /></ui:Button.Icon>
+                </ui:Button>
+                <ui:Button Content="{l:T 'Добавить предмет'}" Click="Add_Click" Margin="0" Appearance="Primary">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                </ui:Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{l:T 'Предметы'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" ToolTip="{l:T 'Складність — від 1 (найлегший) до 13 (найважчий). За нею програма ставить важкі уроки зранку й розподіляє навантаження по днях. Колір використовується в програмі та під час друку.'}" />
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid x:Name="Grid" Grid.Row="1" Style="{StaticResource TableGrid}" SelectionChanged="Grid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{l:T 'Цвет'}" Width="78">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox Style="{StaticResource CellCombo}" MinWidth="66"
+                                      ItemsSource="{x:Static app:Lists.Palette}"
+                                      SelectedItem="{Binding Color, UpdateSourceTrigger=PropertyChanged}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="24" Height="15" CornerRadius="4" BorderThickness="1" BorderBrush="#33000000"
+                                                Background="{Binding Converter={StaticResource HexBrush}}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <app:TextCol Header="{l:T 'Название'}" Path="Name" Width="2.4*" MinWidth="170" Placeholder="{l:T 'Назва предмета'}" />
+                <app:TextCol Header="{l:T 'Сокращение'}" Path="ShortName" Width="*" MinWidth="96" />
+                <app:ListCol Header="{l:T 'Сложность'}" Path="Difficulty" Items="{x:Static app:Lists.Difficulty}" Width="96" />
+                <app:CheckCol Header="{l:T 'Можна парою'}" Path="AllowTwicePerDay" Width="126"
+                              Tip="{l:T 'Програма намагатиметься ставити два уроки цього предмета поспіль. Без позначки — не більше одного уроку на день.'}" />
+                <app:CheckCol Header="{l:T 'Поза нормою'}" Path="OutsideNorm" Width="110"
+                              Tip="{l:T 'Уроки предмета не входять у тижневу норму класу (як фізкультура). У розклад вони однаково потрапляють.'}" />
+                <DataGridTemplateColumn Header="{l:T 'Хто веде'}" Width="164">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox Style="{StaticResource CellCombo}" SelectedValuePath="Value" ItemsSource="{x:Static app:Pages.Leads}"
+                                      SelectedValue="{Binding ByDay, UpdateSourceTrigger=PropertyChanged}"
+                                      ToolTip="{l:T '«За днем тижня» — для предметів на кшталт фізкультури в манежі, де відповідальна особа залежить від дня, а не від класу.'}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{l:T 'Часов'}" Width="64">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Margin="8,0" Text="{Binding Converter={StaticResource SubjectHours}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Style="{StaticResource RowDelete}" Click="Delete_Click">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="Delete24" /></ui:Button.Icon>
+                                </ui:Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border x:Name="DayPanel" Grid.Row="2" Style="{StaticResource Panel}" Margin="0,10,0,0" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="DayTitle" Style="{StaticResource SectionTitle}" Margin="0,0,0,2" />
+                <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
+                           Text="{l:T 'Оберіть відповідальну особу на кожен день. Якщо в якийсь день нікого немає, цей предмет того дня не ставиться.'}" />
+                <WrapPanel x:Name="DayPickers" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" Style="{StaticResource Panel}" Margin="0,10,0,0" Padding="14,10">
+            <StackPanel>
+                <DockPanel>
+                    <ui:Button DockPanel.Dock="Right" Content="{l:T 'Нова група'}" Click="NewGroup_Click" Padding="10,4">
+                        <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                    </ui:Button>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" Text="{l:T 'Групи схожих предметів'}" />
+                        <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16"
+                                       ToolTip="{l:T 'Предмети однієї групи програма рахує разом: наприклад, алгебра й геометрія або англійська та підготовка до НМТ. У класу їх буде не більше вказаного числа на день. Склад і ліміт задаєте ви.'}" />
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel x:Name="Hints" />
+                <ScrollViewer MaxHeight="168" VerticalScrollBarVisibility="Auto">
+                    <WrapPanel x:Name="Groups" Margin="0,4,0,0" />
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

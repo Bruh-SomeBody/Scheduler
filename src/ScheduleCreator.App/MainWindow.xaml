@@ -1,0 +1,158 @@
+<ui:FluentWindow x:Class="ScheduleCreator.App.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:l="clr-namespace:ScheduleCreator.App"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 x:Name="Root"
+                 Title="{Binding WindowTitle}"
+                 Width="1440" Height="900" MinWidth="820" MinHeight="480"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 Icon="pack://application:,,,/Assets/app.ico">
+    <ui:FluentWindow.Resources>
+        <!-- Подписи в меню слева прячутся, когда оно свёрнуто -->
+        <Style x:Key="NavText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="12,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding NavCollapsed, ElementName=Root}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="NavButton" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Appearance" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="10,6" />
+        </Style>
+    </ui:FluentWindow.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{Binding WindowTitle}">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/app.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="NavColumn" Width="220" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Margin="8,2,6,8">
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
+                    <Separator Margin="4,0,4,4" />
+                    <ui:Button x:Name="NewButton" Style="{StaticResource NavButton}" Click="New_Click" ToolTip="{l:T 'Новий проєкт (Ctrl+N)'}">
+                        <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="DocumentAdd24" FontSize="18" /><TextBlock Style="{StaticResource NavText}" Text="{l:T 'Новый проект'}" /></StackPanel>
+                    </ui:Button>
+                    <ui:Button Style="{StaticResource NavButton}" Click="Open_Click" ToolTip="{l:T 'Відкрити (Ctrl+O)'}">
+                        <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="FolderOpen24" FontSize="18" /><TextBlock Style="{StaticResource NavText}" Text="{l:T 'Открыть…'}" /></StackPanel>
+                    </ui:Button>
+                    <ui:Button Style="{StaticResource NavButton}" Click="Save_Click" ToolTip="{l:T 'Зберегти (Ctrl+S)'}">
+                        <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Save24" FontSize="18" /><TextBlock Style="{StaticResource NavText}" Text="{l:T 'Сохранить'}" /></StackPanel>
+                    </ui:Button>
+                    <ui:Button x:Name="SaveAsButton" Style="{StaticResource NavButton}" Click="SaveAs_Click" ToolTip="{l:T 'Сохранить как…'}">
+                        <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="SaveEdit24" FontSize="18" /><TextBlock Style="{StaticResource NavText}" Text="{l:T 'Сохранить как…'}" /></StackPanel>
+                    </ui:Button>
+                    <ui:Button Style="{StaticResource NavButton}" Click="Settings_Click" ToolTip="{l:T 'Мова та тема'}">
+                        <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Settings24" FontSize="18" /><TextBlock Style="{StaticResource NavText}" Text="{l:T 'Мова та тема'}" /></StackPanel>
+                    </ui:Button>
+                </StackPanel>
+
+                <ui:Button DockPanel.Dock="Top" Style="{StaticResource NavButton}" Click="Collapse_Click" ToolTip="{l:T 'Згорнути або розгорнути меню'}">
+                    <ui:SymbolIcon Symbol="Navigation24" FontSize="18" />
+                </ui:Button>
+
+                <ListBox x:Name="Nav" Background="Transparent" BorderThickness="0"
+                         ItemContainerStyle="{StaticResource NavItem}"
+                         SelectionChanged="Nav_SelectionChanged"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ToolTip="{Binding Tip}" Background="Transparent">
+                                <DockPanel>
+                                    <ui:SymbolIcon x:Name="Check" DockPanel.Dock="Right" Symbol="CheckmarkCircle20" Filled="True" FontSize="17"
+                                                   Foreground="#22C55E" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    <Grid DockPanel.Dock="Left">
+                                        <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="20" HorizontalAlignment="Left" />
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource NavText}" Text="{Binding Title}" />
+                                </DockPanel>
+                                <!-- в свёрнутом меню — маленькая отметка на значке -->
+                                <Ellipse x:Name="Dot" Width="9" Height="9" Fill="#22C55E" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="13,-2,0,0" Visibility="Collapsed" />
+                            </Grid>
+                            <DataTemplate.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Done}" Value="True" />
+                                        <Condition Binding="{Binding NavCollapsed, ElementName=Root}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding Done}" Value="True" />
+                                        <Condition Binding="{Binding NavCollapsed, ElementName=Root}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <Border Grid.Column="1" CornerRadius="8,0,0,0" BorderThickness="1,1,0,0"
+                    Background="{DynamicResource LayerFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                <Grid>
+                    <DockPanel>
+                        <!-- Нижняя панель шага: где мы и что дальше -->
+                        <Border x:Name="Footer" DockPanel.Dock="Bottom" Padding="22,6" BorderThickness="0,1,0,0"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Visibility="Collapsed">
+                            <DockPanel>
+                                <ui:Button x:Name="NextButton" DockPanel.Dock="Right" Click="Step_Click" Appearance="Primary"
+                                           Padding="14,5" ToolTip="{l:T 'Перейти к следующему шагу'}" />
+                                <ui:Button x:Name="PrevButton" DockPanel.Dock="Right" Click="Step_Click" Appearance="Transparent"
+                                           Content="{l:T 'Назад'}" Margin="0,0,8,0" Padding="12,5">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowLeft24" /></ui:Button.Icon>
+                                </ui:Button>
+                                <DockPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="StepText" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                    <ui:SymbolIcon x:Name="StepDoneIcon" Symbol="CheckmarkCircle20" Filled="True" Foreground="#22C55E"
+                                                   FontSize="16" Margin="8,0,0,0" />
+                                    <TextBlock x:Name="StepStatus" Margin="10,0,12,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </DockPanel>
+                            </DockPanel>
+                        </Border>
+                        <ContentControl x:Name="Host" Focusable="False" />
+                    </DockPanel>
+
+                    <!-- Сообщение о сделанном с кнопкой отмены -->
+                    <Border x:Name="ToastBox" MouseLeftButtonUp="Toast_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,0,20,58" Padding="16,8" CornerRadius="8"
+                            BorderThickness="1" Visibility="Collapsed"
+                            Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.35" /></Border.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="ToastText" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="560" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                            <ui:Button x:Name="ToastUndo" Content="{l:T 'Скасувати'}" Appearance="Transparent" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       FontWeight="SemiBold" Padding="10,3" Margin="12,0,0,0" Click="ToastUndo_Click" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

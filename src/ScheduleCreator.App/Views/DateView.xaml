@@ -1,0 +1,65 @@
+<UserControl x:Class="ScheduleCreator.App.Views.DateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition x:Name="SideCol" Width="270" />
+        </Grid.ColumnDefinitions>
+        <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <ui:Button Appearance="Transparent" Click="Prev_Click" Padding="5" ToolTip="{l:T 'Попередній день'}"><ui:SymbolIcon Symbol="ChevronLeft24" /></ui:Button>
+                <DatePicker x:Name="Picker" SelectedDateFormat="Short" SelectedDateChanged="Date_Changed" MinWidth="150" Margin="2,0" />
+                <ui:Button Appearance="Transparent" Click="Next_Click" Padding="5" ToolTip="{l:T 'Наступний день'}"><ui:SymbolIcon Symbol="ChevronRight24" /></ui:Button>
+                <TextBlock x:Name="DayName" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="10,0,14,0" />
+                <ui:Button Content="{l:T 'PDF на цю дату'}" Click="Pdf_Click" Margin="0,0,8,0" Padding="10,5"><ui:Button.Icon><ui:SymbolIcon Symbol="DocumentPdf24" /></ui:Button.Icon></ui:Button>
+                <ui:Button Content="{l:T 'Excel'}" Click="Excel_Click" Margin="0,0,8,0" Padding="10,5"><ui:Button.Icon><ui:SymbolIcon Symbol="DocumentTable24" /></ui:Button.Icon></ui:Button>
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}"
+                               ToolTip="{l:T 'Тут змінюється лише обрана дата, основний розклад залишається. Клацніть урок, щоб скасувати його, замінити вчителя чи поставити інше заняття. Скасовані уроки потрапляють у «До відпрацювання»: перетягніть їх на вільне місце в будь-який день, можна й після уроків або в суботу.'}" />
+            </WrapPanel>
+            <Border Style="{StaticResource Panel}" Padding="8">
+                <Grid>
+                    <ScrollViewer x:Name="Scroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" SizeChanged="Scroll_SizeChanged">
+                        <Grid x:Name="Board" Margin="0,0,0,14" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                    </ScrollViewer>
+                    <TextBlock x:Name="Empty" Style="{StaticResource Body}" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{l:T 'Неділя — вихідний.'}" />
+                </Grid>
+            </Border>
+        </DockPanel>
+
+        <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" x:Name="DebtTitle" Style="{StaticResource Body}" FontWeight="SemiBold" Margin="2,4,0,6" />
+            <Border DockPanel.Dock="Top" Style="{StaticResource Panel}" Padding="4" MinHeight="70" MaxHeight="260">
+                <Grid>
+                    <ListBox x:Name="Debts" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource SoftItem}" SelectionChanged="Debt_Selected"
+                             PreviewMouseLeftButtonDown="Debt_Down" PreviewMouseMove="Debt_Move" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Background="Transparent" ToolTip="{l:T 'Перетягніть на вільне місце або клацніть: підсвітяться місця, де вільні і клас, і вчитель'}">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Sub}" Style="{StaticResource Hint}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="DebtEmpty" Style="{StaticResource Hint}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="10"
+                               Text="{l:T 'Скасовані уроки, які треба відпрацювати, з’являться тут.'}" />
+                </Grid>
+            </Border>
+            <Border x:Name="ConflictBox" DockPanel.Dock="Top" Style="{StaticResource Panel}" Padding="10,8" Margin="0,8,0,0" BorderBrush="#EF4444" Visibility="Collapsed">
+                <TextBlock x:Name="ConflictText" Style="{StaticResource Hint}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Border>
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Body}" FontWeight="SemiBold" Text="{l:T 'Дати зі змінами'}" Margin="2,12,0,6" />
+            <Border Style="{StaticResource Panel}" Padding="4">
+                <ListBox x:Name="DateList" BorderThickness="0" Background="Transparent" ItemContainerStyle="{StaticResource SoftItem}" SelectionChanged="DateList_Changed"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+            </Border>
+        </DockPanel>
+    </Grid>
+</UserControl>

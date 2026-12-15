@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScheduleCreator.App/ScheduleCreator.App.csproj" />
+    <Project Path="src/ScheduleCreator.Core/ScheduleCreator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScheduleCreator.Check/ScheduleCreator.Check.csproj" />
+  </Folder>
+</Solution>

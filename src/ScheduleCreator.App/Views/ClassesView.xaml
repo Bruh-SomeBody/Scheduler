@@ -1,0 +1,75 @@
+<UserControl x:Class="ScheduleCreator.App.Views.ClassesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <DockPanel Margin="{StaticResource PageMargin}">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ui:Button Content="{l:T 'Добавить класс'}" Click="Add_Click" Margin="0" >
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                </ui:Button>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{l:T 'Классы'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" ToolTip="{l:T 'Створіть паралелі й літери, вкажіть класного керівника. Предмети, години й аудиторії класу задаються на вкладці «Навчальний план».'}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border DockPanel.Dock="Top" Style="{StaticResource Panel}" Margin="0,0,0,12" Padding="14,10">
+            <WrapPanel>
+                <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{l:T 'Створити паралелі з'}" />
+                <ComboBox x:Name="FromGrade" ItemsSource="{x:Static app:Lists.Grades}" SelectedIndex="4" Width="74" Margin="8,0" />
+                <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{l:T 'по'}" />
+                <ComboBox x:Name="ToGrade" ItemsSource="{x:Static app:Lists.Grades}" SelectedIndex="10" Width="74" Margin="8,0,16,0" />
+                <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{l:T 'літери'}" />
+                <ui:TextBox x:Name="Letters" Text="{l:T 'А'}" Width="110" Margin="8,0,0,0" ClearButtonEnabled="False" PlaceholderText="{l:T 'например, АБВГ'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" Margin="8,2,16,0"
+                               ToolTip="{l:T 'Кожна літера — окремий клас: «АБ» для 5–7 паралелей створить 5А, 5Б, 6А… Наявні класи не дублюються. Якщо в паралелі один клас без літери, залиште поле порожнім.'}" />
+                <ui:Button Content="{l:T 'Создать классы'}" Click="Create_Click" Margin="0" Appearance="Primary">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" /></ui:Button.Icon>
+                </ui:Button>
+            </WrapPanel>
+        </Border>
+
+        <DataGrid x:Name="Grid" Style="{StaticResource TableGrid}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{l:T 'Класс'}" Binding="{Binding Name, Mode=OneWay}" IsReadOnly="True" Width="64" FontWeight="SemiBold" />
+                <app:ListCol Header="{l:T 'Параллель'}" Path="Grade" Items="{x:Static app:Lists.Grades}" Width="92" />
+                <app:TextCol Header="{l:T 'Буква'}" Path="Letter" Width="76" />
+                <app:PickCol Header="{l:T 'Классный руководитель'}" Path="ClassTeacherId" Kind="Teacher" Width="1.3*" MinWidth="130" />
+                <app:ListCol Header="{l:T 'Уроків на день, до'}" Path="MaxLessonsPerDay" Items="{x:Static app:Lists.MaxPerDay}" Width="156" />
+                <app:ListCol Header="{l:T 'Начало с урока'}" Path="StartPeriod" Items="{x:Static app:Lists.StartPeriods}" Width="138"
+                             Tip="{l:T 'Для второй смены или позднего начала — укажите номер первого урока'}" />
+                <DataGridTemplateColumn Header="{l:T 'У плані'}" Width="146">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ContentControl Content="{Binding Converter={x:Static app:ClassRowConverter.Instance}}" Focusable="False" VerticalAlignment="Center" Margin="8,0">
+                                <ContentControl.ContentTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" ToolTip="{Binding Tip}" Background="Transparent">
+                                            <TextBlock Text="{Binding Text}" />
+                                            <TextBlock Text="{Binding Note}" Margin="8,0,0,0" FontSize="11" VerticalAlignment="Center" Foreground="#EF4444" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="44">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ui:Button Style="{StaticResource RowDelete}" Click="Delete_Click">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="Delete24" /></ui:Button.Icon>
+                                </ui:Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,125 @@
+<UserControl x:Class="ScheduleCreator.App.Views.SchoolView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls">
+
+    <DockPanel Margin="{StaticResource PageMargin}">
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{l:T 'Школа и звонки'}" />
+                <ui:SymbolIcon Style="{StaticResource HelpIcon}" ToolTip="{l:T 'Загальні параметри сітки розкладу та правила, за якими програма його складає.'}" />
+            </StackPanel>
+        </Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <app:TwoColumns Margin="{StaticResource ScrollGap}" Threshold="800">
+                <StackPanel>
+                    <Border Style="{StaticResource Panel}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T 'Название школы (печатается на листах)'}" Margin="0,0,0,4" />
+                            <ui:TextBox Text="{Binding Project.Settings.SchoolName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T 'Учебный год'}" />
+                            <ui:TextBox Text="{Binding Project.Settings.AcademicYear, UpdateSourceTrigger=PropertyChanged}" />
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T 'Учебных дней в неделе'}" />
+                                    <ComboBox ItemsSource="{x:Static app:Lists.Days}" SelectedItem="{Binding Project.Settings.DaysPerWeek}" />
+                                </StackPanel>
+                                <StackPanel Margin="6,0,0,0">
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T 'Уроков в день (максимум)'}" />
+                                    <ComboBox ItemsSource="{x:Static app:Lists.Periods}"
+                                              SelectedItem="{Binding Project.Settings.PeriodsPerDay}" SelectionChanged="Periods_Changed" />
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,6">
+                                <ui:Button DockPanel.Dock="Right" Content="{l:T 'По умолчанию'}" Click="DefaultBells_Click" Padding="10,4">
+                                    <ui:Button.Icon><ui:SymbolIcon Symbol="Clock24" /></ui:Button.Icon>
+                                </ui:Button>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" Text="{l:T 'Расписание звонков'}" />
+                                    <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16"
+                                                   ToolTip="{l:T 'Вводьте лише цифри: 900 стане 09:00, 1425 — 14:25. Час друкується на аркушах розкладу.'}" />
+                                </StackPanel>
+                            </DockPanel>
+                            <DataGrid x:Name="BellsGrid" Style="{StaticResource TableGrid}" HorizontalScrollBarVisibility="Disabled">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{l:T 'Урок'}" Binding="{Binding Number}" IsReadOnly="True" Width="64" />
+                                    <app:TimeCol Header="{l:T 'Начало'}" Path="Start" Width="*" />
+                                    <app:TimeCol Header="{l:T 'Конец'}" Path="End" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel>
+                    <Border Style="{StaticResource Panel}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Style="{StaticResource SectionTitle}" Margin="0" Text="{l:T 'Правила составления'}" />
+                                <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16"
+                                               ToolTip="{l:T 'Завжди дотримуються: немає накладок у класів, учителів та аудиторій; учитель не ставиться в недоступний час; у класів немає вікон; не перевищується максимум уроків на день. Нижче — побажання, які програма намагається виконати.'}" />
+                            </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.HardSubjectsInMorning}" Content="{l:T 'Сложные предметы — с утра, лёгкие — в конце дня'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Математика, мова, фізика — ближче до початку дня; музика, мистецтво, фізкультура — ближче до кінця. Складність задається на вкладці «Предмети».'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.PreferPairs}" Content="{l:T 'Ставити уроки парами'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Два уроки предмета поспіль: 2 години — пара, 3 години — пара й один окремо. Це сильне побажання, але не суворе: якщо пара створює накладку, уроки стануть окремо. Які предмети можна ставити парою, вказується на вкладці «Предмети».'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.AvoidSameSubjectTwice}" Content="{l:T 'Не повторювати предмет протягом дня'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Крім пар. Уроки одного предмета врозкид по дню програма уникає.'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.AvoidHardInRow}" Content="{l:T 'Не ставить два сложных предмета подряд'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Чергувати важкі й легкі уроки (пари не враховуються).'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.BalanceDailyDifficulty}" Content="{l:T 'Распределять нагрузку по дням по СанПиН'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Найважчі дні — вівторок і середа, понеділок і п’ятниця легші.'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.BalanceLessonCount}" Content="{l:T 'Равномерное число уроков по дням'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Щоб не було дня з 3 уроків і дня з 7.'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.SpreadSubjectOverWeek}" Content="{l:T 'Разносить уроки предмета по неделе'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Наприклад, історія в понеділок і четвер, а не в понеділок і вівторок.'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.MinimizeTeacherGaps}" Content="{l:T 'Минимум «окон» у учителей'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Уроки вчителя йдуть поспіль, без порожніх проміжків.'}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                            <ui:ToggleSwitch IsChecked="{Binding Project.Settings.AvoidShortDays}" Content="{l:T 'Не викликати вчителя заради одного уроку'}" />
+                            <ui:SymbolIcon Style="{StaticResource HelpIcon}" FontSize="16" ToolTip="{l:T 'Програма збирає уроки вчителя так, щоб не доводилося приїжджати на єдиний урок, наприклад лише на виховну годину.'}" />
+                        </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{l:T 'Складним вважати предмет від'}" />
+                                <ComboBox ItemsSource="{x:Static app:Lists.Difficulty}" SelectedItem="{Binding Project.Settings.HardDifficultyThreshold}" Margin="8,0" MinWidth="64" />
+                                <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{l:T 'балів'}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Expander Margin="0,12,0,0" Header="{l:T 'Найбільше уроків на тиждень за класами'}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
+                                       Text="{l:T 'За цими числами програма попереджає про перевантаження класу. Якщо норми зміняться, виправте їх тут.'}" />
+                            <WrapPanel x:Name="Limits" />
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </app:TwoColumns>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

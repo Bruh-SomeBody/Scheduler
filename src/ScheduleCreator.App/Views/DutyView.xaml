@@ -1,0 +1,90 @@
+<UserControl x:Class="ScheduleCreator.App.Views.DutyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:ScheduleCreator.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:app="clr-namespace:ScheduleCreator.App"
+             xmlns:c="clr-namespace:ScheduleCreator.App.Controls"
+             Focusable="True" FocusVisualStyle="{x:Null}" PreviewKeyDown="View_KeyDown">
+
+    <DockPanel>
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <ui:Button x:Name="FillButton" Content="{l:T 'Заповнити порожні'}" Click="Fill_Click" Margin="0,0,8,0"
+                       ToolTip="{l:T 'Програма поставить людей лише на порожні місця. Решту не змінить.'}">
+                <ui:Button.Icon><ui:SymbolIcon Symbol="Wand24" /></ui:Button.Icon>
+            </ui:Button>
+            <ui:Button x:Name="ShuffleButton" Content="{l:T 'Розподілити заново'}" Click="Shuffle_Click" Margin="0,0,8,0"
+                       ToolTip="{l:T 'Щоразу інший, так само чесний варіант. Ті, кого ви поставили самі, залишаться.'}">
+                <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowShuffle24" /></ui:Button.Icon>
+            </ui:Button>
+            <ui:Button x:Name="ClearButton" Content="{l:T 'Очистити'}" Click="Clear_Click" Margin="0,0,8,0" ToolTip="{l:T 'Прибрати всіх чергових, щоб розставити вручну.'}">
+                <ui:Button.Icon><ui:SymbolIcon Symbol="Eraser24" /></ui:Button.Icon>
+            </ui:Button>
+            <ui:Button x:Name="OptionsButton" Content="{l:T 'Налаштування чергувань'}" Click="Options_Click">
+                <ui:Button.Icon><ui:SymbolIcon Symbol="Settings24" /></ui:Button.Icon>
+            </ui:Button>
+        </WrapPanel>
+        <Border x:Name="Options" DockPanel.Dock="Top" Style="{StaticResource Panel}" Padding="14,8" Margin="0,0,0,8">
+            <StackPanel>
+                <WrapPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <CheckBox x:Name="Morning" Content="{l:T 'Чергування вранці'}" MinWidth="0" Click="Option_Click" ToolTip="{l:T 'Хто зустрічає дітей до початку уроків.'}" />
+                    <app:TimeBox x:Name="MorningStart" Width="74" Margin="8,0,4,0" LostKeyboardFocus="Time_Lost" />
+                    <TextBlock Text="–" VerticalAlignment="Center" />
+                    <app:TimeBox x:Name="MorningEnd" Width="74" Margin="4,0,8,0" LostKeyboardFocus="Time_Lost" />
+                    <ComboBox x:Name="MorningCount" ItemsSource="{x:Static app:Lists.People}" SelectionChanged="Count_Changed" MinWidth="60" />
+                    <TextBlock Text="{l:T 'осіб на день'}" VerticalAlignment="Center" Margin="6,0,24,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <CheckBox x:Name="Evening" Content="{l:T 'Перевірка ДЗ'}" MinWidth="0" Click="Option_Click" ToolTip="{l:T 'Після всіх уроків: черговий перевіряє домашнє завдання своїх класів.'}" />
+                    <app:TimeBox x:Name="EveningStart" Width="74" Margin="8,0,4,0" LostKeyboardFocus="Time_Lost" />
+                    <TextBlock Text="–" VerticalAlignment="Center" />
+                    <app:TimeBox x:Name="EveningEnd" Width="74" Margin="4,0,8,0" LostKeyboardFocus="Time_Lost" />
+                    <ComboBox x:Name="EveningCount" ItemsSource="{x:Static app:Lists.People}" SelectionChanged="Count_Changed" MinWidth="60" />
+                    <TextBlock Text="{l:T 'осіб на день'}" VerticalAlignment="Center" Margin="6,0,24,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <CheckBox x:Name="Study" Content="{l:T '«Виконання ДЗ» у порожніх уроках, до уроку'}" MinWidth="0" Click="Option_Click" ToolTip="{l:T 'Уроки в класу вже закінчилися, а в інших ще тривають: клас робить домашнє завдання разом із вільним учителем.'}" />
+                    <ComboBox x:Name="StudyUntil" SelectionChanged="Count_Changed" MinWidth="60" Margin="8,0,12,0" />
+                    <TextBlock Text="{l:T 'класів на одного, не більше'}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="StudyMax" ItemsSource="{x:Static app:Lists.StudyMax}" SelectedValuePath="Value" SelectionChanged="Count_Changed" MinWidth="60" Margin="8,0,24,0"
+                              ToolTip="{l:T 'Якщо класів більше, програма ставить другого вільного вчителя.'}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="{l:T 'Черговий може чекати не довше'}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="MaxWait" ItemsSource="{x:Static app:Lists.Waits}" SelectedValuePath="Value" SelectionChanged="Count_Changed" MinWidth="96" Margin="8,0,0,0"
+                              ToolTip="{l:T 'Час між своїм уроком і чергуванням. Хто мав би чекати довше, того програма не ставить.'}" />
+                    </StackPanel>
+                </WrapPanel>
+                <WrapPanel Margin="0,4,0,0">
+                    <ui:Button Content="{l:T 'Хто чергує'}" Click="People_Click" Margin="0,0,8,0">
+                        <ui:Button.Icon><ui:SymbolIcon Symbol="PeopleCheckmark24" /></ui:Button.Icon>
+                    </ui:Button>
+                    <ui:Button Content="{l:T 'Які класи на ДЗ'}" Click="Classes_Click" Margin="0,0,8,0">
+                        <ui:Button.Icon><ui:SymbolIcon Symbol="PeopleTeam24" /></ui:Button.Icon>
+                    </ui:Button>
+                </WrapPanel>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,2"
+                           Text="{l:T 'Програма ставить лише тих, хто цього дня й так має уроки. Кого не можна ставити до чи після уроків, позначте на вкладці «Учителі».'}" />
+            </StackPanel>
+        </Border>
+        <TextBlock x:Name="Help" DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="4,0,0,8" />
+        <Border x:Name="PeoplePanel" DockPanel.Dock="Right" Style="{StaticResource Panel}" Padding="8" Margin="8,0,0,0" Width="184" AllowDrop="True" DragOver="People_DragOver" Drop="People_Drop">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="{l:T 'Учителі й чергування'}" FontWeight="SemiBold" Margin="6,0,0,6" ToolTip="{l:T 'Число — скільки чергувань на тиждень. Перетягніть сюди чергового, щоб прибрати його.'}" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="People" Margin="0,0,12,0" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        <Border Style="{StaticResource Panel}" Padding="10">
+            <Grid>
+                <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" SizeChanged="Scroll_SizeChanged">
+                    <Grid x:Name="Board" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                </ScrollViewer>
+                <TextBlock x:Name="Empty" Style="{StaticResource Body}" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460"
+                           Text="{l:T 'Увімкніть потрібні чергування в налаштуваннях вище.'}" />
+            </Grid>
+        </Border>
+    </DockPanel>
+</UserControl>

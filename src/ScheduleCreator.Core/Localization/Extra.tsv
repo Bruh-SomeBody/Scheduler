@@ -1,0 +1,770 @@
+# ключ (українською)	en
+Сталася помилка:\n\n{0}\n\nВашу роботу збережено в автоматичній копії: її видно на головній сторінці в «Автозбереженнях».	An error occurred:\n\n{0}\n\nYour work was saved to an automatic copy: find it on the home page under “Autosaves”.
+Авто	Auto
+Без пар	No pairs
+без обмежень	no limit
+не заповнено	empty
+{0} год	{0} h
+на {0} більше норми	{0} over the norm
+{0} уроків на тиждень. Найбільше за нормами для {1} класу — {2}.	{0} lessons per week. The most allowed for grade {1} is {2}.
+Зараз на {0} більше.	Now {0} over.
+Новий проєкт (Ctrl+N)	New project (Ctrl+N)
+Відкрити (Ctrl+O)	Open (Ctrl+O)
+Зберегти (Ctrl+S)	Save (Ctrl+S)
+Мова та тема	Language and theme
+Згорнути або розгорнути меню	Collapse or expand the menu
+Скасувати	Undo
+Знайдено незбережений проєкт	Unsaved project found
+Минулого разу програма закрилася не як слід. Є автоматична копія:\n\n{0}\n{1:dd.MM.yyyy HH:mm}, класів: {2}\n\nВідновити її?	The program did not close properly last time. There is an automatic copy:\n\n{0}\n{1:dd.MM.yyyy HH:mm}, classes: {2}\n\nRestore it?
+Відновити	Restore
+Ні, дякую	No, thanks
+Файл не знайдено	File not found
+Файл «{0}» переміщено або видалено, але є автоматична копія від {1:dd.MM.yyyy HH:mm}. Відкрити її?	The file “{0}” was moved or deleted, but there is an automatic copy from {1:dd.MM.yyyy HH:mm}. Open it?
+Відкрити копію	Open the copy
+Ні	No
+Виправити	Fix it
+Все одно перейти	Leave anyway
+Збережено: {0}	Saved: {0}
+Збережено. Попередню версію файлу залишено поруч: {0}	Saved. The previous version of the file was kept next to it: {0}
+Файл з новішої версії	File from a newer version
+Цей файл створено в новішій версії програми, тож частина даних може не показуватися. Щоб не зіпсувати його, він відкритий як копія. Краще оновіть програму.	This file was created in a newer version of the program, so some data may not be shown. To keep it safe, it was opened as a copy. It is better to update the program.
+Копію відкрито як новий проєкт. Збережіть її, щоб не загубити.	The copy was opened as a new project. Save it so you don't lose it.
+Новий навчальний рік	New school year
+Спочатку відкрийте файл минулого року.	Open last year's file first.
+Буде створено новий проєкт «{0}» з класами: {1}.\n\nКласи переводяться далі разом із класними керівниками та аудиторіями. План кожного класу береться з торішнього плану тієї ж паралелі — вам залишиться виправити те, що змінилося. Розклад складається заново. Файл минулого року не зміниться.	A new project “{0}” will be created with the classes: {1}.\n\nClasses move up together with their class teachers and rooms. Each class gets last year's plan of the same grade, so you only fix what has changed. The timetable is built anew. Last year's file will not change.
+Створити	Create
+Без плану залишилися: {0} — торік такої паралелі не було.	Left without a plan: {0} — there was no such grade last year.
+Як у системі	Same as system
+Світла	Light
+Темна	Dark
+Мова	Language
+Тема	Theme
+Аудиторії	Rooms
+учитель класу	class's teacher
+за днем тижня	by weekday
+(без назви)	(no name)
+— оберіть предмет —	— choose a subject —
+Ведуть цей предмет	Teach this subject
+Усі інші	Everyone else
++ Додати вчителя…	+ Add teacher…
++ Додати аудиторію…	+ Add room…
+вже є	already added
++ Додати предмет…	+ Add subject…
+Пошук…	Search…
+Новий учитель	New teacher
+Прізвище та ім'я	First and last name
+Нова аудиторія	New room
+Наприклад, Ауд. 5	For example, Room 5
+Новий предмет	New subject
+Назва предмета	Subject name
+перевірте дзвінки	check the bells
+{0} ауд.	{0} rooms
+без назви: {0}	no name: {0}
+без імені: {0}	no name: {0}
+не заповнено: {0}	empty: {0}
+рядків без учителя чи предмета: {0}	rows without a teacher or subject: {0}
+{0} год на тиждень	{0} h per week
+накладок: {0}	clashes: {0}
+не розміщено {0} год	{0} h not placed
+без накладок	no clashes
+ГГ:ХХ	HH:MM
+Не може	Unavailable
+Небажано	Undesired
+Вільний	Free
+Те саме для всього дня	Same for the whole day
+Те саме для цього уроку щодня	Same for this period every day
+Розклад класу {0}	Timetable of class {0}
+Зберегти {0} у PDF…	Save {0} as PDF…
+Дії з уроком	Lesson actions
+Видалити пару з розкладу	Remove the pair from the timetable
+Видалити з розкладу	Remove from the timetable
+Урок повернеться в «Не розміщено», з навчального плану не зникне.	The lesson goes back to “Not placed”; it stays in the curriculum.
+Закріпити	Lock
+Закріплений урок програма не рухає.	The program does not move a locked lesson.
+Поміняти місцями з…	Swap with…
+Клацніть урок, з яким поміняти. Кольором показано, що вийде.	Click the lesson to swap with. The colors show what will happen.
+Вирізати	Cut
+Перенести лише цей урок	Move only this lesson
+Замінити вчителя…	Replace the teacher…
+Аудиторія для «{0}» у {1}	Room for “{0}” in {1}
+Показати в плані	Show in the curriculum
+За замовчуванням	Default
+Поставити урок сюди	Put a lesson here
+Вставити	Paste
+Закріпити: {0}	Lock: {0}
+Відкріпити: {0}	Unlock: {0}
+Прибрати уроки: {0}	Remove lessons: {0}
+Уроки прибрано ({0}). Закріплені залишилися.	Lessons removed ({0}). Locked ones stayed.
+Урок прибрано в «Не розміщено».	The lesson was moved to “Not placed”.
+Урок закріплено — спочатку відкріпіть його (права кнопка → «Відкріпити»).	The lesson is locked — unlock it first (right-click → “Unlock”).
+Вийде накладка	This will cause a clash
+Усе одно перемістити? Накладку можна буде виправити пізніше.	Move anyway? You can fix the clash later.
+Перемістити	Move
+Створіть паралелі й літери, вкажіть аудиторію та класного керівника. Предмети й години класу задаються на вкладці «Навчальний план».	Create grades and letters, choose the room and the class teacher. Subjects and hours are set on the “Curriculum” tab.
+Створити паралелі з	Create grades from
+літери	letters
+Кожна літера — окремий клас: «АБ» для 5–7 паралелей створить 5А, 5Б, 6А… Наявні класи не дублюються. Якщо в паралелі один клас без літери, залиште поле порожнім.	Each letter is a separate class: “AB” for grades 5–7 creates 5A, 5B, 6A… Existing classes are not duplicated. If a grade has one class without a letter, leave the field empty.
+Аудиторія	Room
+Уроків на день, до	Lessons per day, up to
+У плані	In the plan
+Відкрити план	Open the curriculum
+Показати розклад	Show the timetable
+Взяти план з іншого класу…	Take the plan from another class…
+Створено класів: {0}. Далі заповніть їхній навчальний план.	Classes created: {0}. Now fill in their curriculum.
+Клас {0} видалено.	Class {0} deleted.
+Скільки уроків кожного предмета на тиждень у класу і хто їх веде. «Пари»: «Авто» — програма сама намагається ставити по два уроки поспіль, число — рівно стільки пар. «Групи» — клас ділиться навпіл, у другої групи свій учитель.	How many lessons of each subject a class has per week and who teaches them. “Pairs”: “Auto” — the program tries to put two lessons in a row by itself, a number — exactly that many pairs. “Groups” — the class is split in half and the second group has its own teacher.
+Заповнює лише порожні рядки цього класу: спершу хто веде предмет у паралелі, потім у найближчих класах, потім у кого предмет позначено. Уже обраних учителів не змінює.	Fills only the empty rows of this class: first whoever teaches the subject in the same grade, then in the nearest grades, then whoever has the subject ticked. Teachers already chosen are not changed.
+Ще дії	More actions
+Пари	Pairs
+«Авто» — програма сама намагається ставити пари. Число — рівно стільки пар на тиждень.	“Auto” — the program tries to make pairs by itself. A number — exactly that many pairs per week.
+Порожньо — аудиторія предмета, учителя або класу	Empty — the room of the subject, teacher or class
+Дублювати	Duplicate
+Скопіювати в інші класи…	Copy to other classes…
+Розклад цього вчителя	This teacher's timetable
+Очистити план	Clear the plan
+Спочатку створіть класи на вкладці «Класи».	First create classes on the “Classes” tab.
+План класу {0} ще порожній. Додайте предмети або візьміть план з іншого класу.	The plan of class {0} is still empty. Add subjects or take the plan from another class.
+Призначити вчителів для {0}	Assign teachers for {0}
+у сітку вміститься лише {0}	only {0} fit into the grid
+не вибрано предмет: {0}	subject not chosen: {0}
+«{0}» прибрано з плану.	“{0}” removed from the plan.
+План класу {0} очищено.	The plan of class {0} was cleared.
+Куди скопіювати «{0}»? Якщо такий предмет у класі вже є, він не дублюється.	Where to copy “{0}”? If a class already has this subject, it is not duplicated.
+Разом з учителем	Together with the teacher
+Скопіювати в інші класи	Copy to other classes
+Додано в класів: {0}.	Classes updated: {0}.
+Призначити вчителів у всіх класах	Assign teachers in all classes
+Замінити вчителя на іншого…	Replace a teacher…
+Очистити план класу	Clear the class plan
+Призначено рядків: {0}.	Rows assigned: {0}.
+Без учителя залишилися: {0}. Позначте ці предмети комусь на вкладці «Учителі».	Still without a teacher: {0}. Tick these subjects for someone on the “Teachers” tab.
+Взяти план з іншого класу	Take the plan from another class
+Поки що немає іншого класу із заповненим планом.	There is no other class with a filled plan yet.
+Разом з учителями	Together with the teachers
+З якого класу взяти план для {0}?	Which class should the plan for {0} come from?
+Теперішній план {0} ({1} год) буде замінено.	The current plan of {0} ({1} h) will be replaced.
+План {0} скопійовано в {1}.	The plan of {0} was copied to {1}.
+У яких класах замінити:	In which classes:
+Кого замінити	Who to replace
+На кого	Replace with
+Замінити вчителя	Replace a teacher
+Замінити	Replace
+Заміну не виконано: оберіть двох різних учителів і хоча б один клас.	Not replaced: choose two different teachers and at least one class.
+{0} не веде уроків у вибраних класах.	{0} has no lessons in the selected classes.
+Замінено в рядках плану: {0}. Розклад не зсунувся.	Plan rows changed: {0}. The timetable did not move.
+Учитель зайнятий	The teacher is busy
+{0} у деякі з цих годин уже має уроки: накладок — {1}. Підлаштувати розклад, пересунувши якнайменше уроків?	{0} already has lessons at some of these times — clashes: {1}. Adjust the timetable, moving as few lessons as possible?
+Підлаштувати	Adjust
+Пізніше	Later
+Попередній день	Previous day
+Наступний день	Next day
+PDF на цю дату	PDF for this date
+Тут змінюється лише обрана дата, основний розклад залишається. Клацніть урок, щоб скасувати його, замінити вчителя чи поставити інше заняття. Скасовані уроки потрапляють у «До відпрацювання»: перетягніть їх на вільне місце в будь-який день, можна й після уроків або в суботу.	Only the chosen date changes here; the main timetable stays the same. Click a lesson to cancel it, replace the teacher or put another activity. Cancelled lessons go to “To make up”: drag them to a free place on any day, even after classes or on Saturday.
+Неділя — вихідний.	Sunday is a day off.
+Перетягніть на вільне місце або клацніть: підсвітяться місця, де вільні і клас, і вчитель	Drag to a free place or click: the places where both the class and the teacher are free will light up
+Скасовані уроки, які треба відпрацювати, з’являться тут.	Cancelled lessons that need to be made up will appear here.
+Дати зі змінами	Dates with changes
+{0}, {1:dd.MM.yyyy} — змін: {2}	{0}, {1:dd.MM.yyyy} — changes: {2}
+Нд	Sun
+Перейти до дня скасування	Go to the day of cancellation
+Не відпрацьовувати	No need to make up
+Урок прибрано зі списку відпрацювань.	The lesson was removed from the make-up list.
+Повернути урок як було	Restore the lesson
+Урок повернуто.	The lesson was restored.
+До відпрацювання	To make up
+До відпрацювання ({0})	To make up ({0})
+Неділя	Sunday
+Скасувати всі уроки {0} цього дня	Cancel all lessons of {0} on this day
+Повернути {0} звичайний розклад	Restore the usual timetable for {0}
+скасовано	cancelled
+заміна	substitution
+відпрацювання	make-up
+додатково	extra
+інше заняття	other activity
+Можна поставити	Can be placed here
+Скасувати й відпрацювати потім	Cancel and make up later
+Скасувати без відпрацювання	Cancel without making up
+Поставити інше заняття…	Put another activity…
+Поставити відпрацювання	Put a make-up lesson
+Додатковий урок…	Extra lesson…
+Інше заняття (тренінг, екскурсія)…	Other activity (training, trip)…
+Повернути як було	Restore as it was
+Прибрати це заняття	Remove this activity
+Зміну прибрано.	The change was removed.
+веде цей предмет	teaches this subject
+Урок скасовано, він чекає на відпрацювання.	The lesson was cancelled and is waiting to be made up.
+Урок скасовано.	The lesson was cancelled.
+{0} замінює на цьому уроці.	{0} substitutes in this lesson.
+Наприклад, психологічний тренінг	For example, psychology training
+Для яких класів:	For which classes:
+Уроки, які через це випадуть, відпрацювати потім	Make up the lessons lost because of this later
+Інше заняття: {0} урок	Other activity: period {0}
+Поставити	Put
+Заняття поставлено.	The activity was placed.
+Додатковий урок: {0}, {1} урок	Extra lesson: {0}, period {1}
+Усе одно поставити?	Put it anyway?
+Додатковий урок поставлено. У тижневі години він не входить.	The extra lesson was placed. It does not count towards the weekly hours.
+Відпрацювання поставлено: {0}.	Make-up lesson placed: {0}.
+Уроки скасовано, вони чекають на відпрацювання.	The lessons were cancelled and are waiting to be made up.
+Звичайний розклад повернуто.	The usual timetable was restored.
+Розклад {0:dd.MM.yyyy}	Timetable {0:dd.MM.yyyy}
+Чергування вранці	Morning duty
+осіб на день	people per day
+Перевірка ДЗ	Homework check
+«Виконання ДЗ» у порожніх уроках, до уроку	“Homework time” in empty periods, up to period
+Розподілити чергових	Assign duties
+Перемішати	Shuffle
+Інший, так само чесний варіант. Закріплені чергові залишаться.	A different but equally fair option. Locked people stay.
+Хто чергує	Who is on duty
+Які класи на ДЗ	Classes staying for homework
+Програма ділить чергування порівну, ставить лише тих, хто в цей день працює, вранці — у кого є перші уроки, увечері — у кого останні, і не ставить людину двічі на день. Будь-кого можна змінити й закріпити замком.	The program shares duties equally, uses only those who work that day, prefers people with first lessons for mornings and last lessons for evenings, and never puts a person on duty twice a day. You can change anyone and lock them.
+Увімкніть потрібні чергування вгорі й натисніть «Розподілити чергових».	Turn on the duties you need above and press “Assign duties”.
+Вранці	Morning
+ДЗ, {0} урок	Homework, period {0}
+Чергувань за тиждень: {0}	Duties per week: {0}
+Закріплено: перемішування не змінить	Locked: shuffling will not change it
+усі класи	all classes
+Прибрати чергового	Remove the person
+Чергування закінчується раніше, ніж починається: перевірте час.	The duty ends before it starts: check the time.
+PDF — готові аркуші A4: кожен клас на окремій сторінці. Excel — для правок і надсилання, перший аркуш показує весь тиждень. HTML — відкрити в браузері або викласти на сайт школи.	PDF — ready A4 sheets, one class per page. Excel — for editing and sending, the first sheet shows the whole week. HTML — open in a browser or put on the school website.
+Показувати аудиторію	Show the room
+⚠ Накладок: {0}, не розміщено уроків: {1}. Перевірте вкладку «Розклад».	⚠ Clashes: {0}, lessons not placed: {1}. Check the “Timetable” tab.
+Розклад {0}	Timetable {0}
+Закрити	Close
+Заповніть дані школи за кроками — програма сама складе розклад без накладок. Готовий розклад можна поправити мишею, підлаштувати під зміни та надрукувати.	Fill in the school data step by step — the program builds a timetable without clashes. You can edit the result with the mouse, adjust it to changes and print it.
+18 класів, близько 30 вчителів	18 classes, about 30 teachers
+Автозбереження	Autosaves
+Програма сама зберігає копії. Тут можна повернутися до будь-якої з них.	The program saves copies by itself. Here you can go back to any of them.
+Створити новий проєкт із торішнього: класи переводяться далі, предмети, вчителі та аудиторії залишаються	Create a new project from last year's: classes move up; subjects, teachers and rooms stay
+Копій ще немає. Вони з'являться самі, щойно ви почнете працювати.	No copies yet. They will appear as soon as you start working.
+Сьогодні, {0:HH:mm}	Today, {0:HH:mm}
+{0} · класів: {1} · {2}	{0} · classes: {1} · {2}
+розклад є	has a timetable
+без розкладу	no timetable
+Копія відкриється як новий проєкт, ваш файл не зміниться.	The copy opens as a new project, your file will not change.
+Назва, дзвінки та правила, за якими складається розклад	Name, bells and the rules used to build the timetable
+Необов’язково: аудиторії, спортзал на кілька класів	Optional: rooms, a gym for several classes
+Список предметів, складність, чи можна ставити парою	List of subjects, difficulty, whether pairs are allowed
+Які предмети ведуть і коли не можуть працювати	Which subjects they teach and when they cannot work
+Паралелі та літери, аудиторія й класний керівник	Grades and letters, room and class teacher
+Скільки годин кожного предмета в кожного класу і хто веде	Hours of each subject in every class and who teaches
+Складання, правки мишею, чергування та зміни на дату	Building, mouse edits, duties and changes for a date
+PDF (клас на аркуші A4), Excel, HTML	PDF (one class per A4 sheet), Excel, HTML
+Додати аудиторію	Add room
+Необов’язковий крок. Якщо аудиторії задано, програма не поставить два уроки в одну. Аудиторія уроку обирається так: вказана в навчальному плані → аудиторія предмета (спортзал) → аудиторія вчителя → аудиторія класу.	An optional step. If rooms are set, the program will not put two lessons into one. The room of a lesson is chosen like this: set in the curriculum → the subject's room (gym) → the teacher's room → the class's room.
+Де використовується	Where it is used
+{0} (копія)	{0} (copy)
+учитель {0}	teacher {0}
+предмет «{0}»	subject “{0}”
+клас {0}	class {0}
+план {0}, {1}	plan {0}, {1}
+Поки що ніде не використовується.	Not used anywhere yet.
+Аудиторію «{0}» видалено.	Room “{0}” deleted.
+Чергування	Duties
+Зміни на дату	Changes for a date
+Після змін у плані чи в учителях: виправити розклад, пересунувши якнайменше уроків	After changes in the plan or teachers: fix the timetable, moving as few lessons as possible
+Пошукати ще кращий варіант, починаючи з поточного	Look for an even better option starting from the current one
+Застосувати	Apply
+Перетягніть у сітку або клацніть: підсвітяться місця, куди можна поставити	Drag into the grid or click: the places where it can go will light up
+можна, але гірше	possible, but worse
+накладка	clash
+⇄ обмін	⇄ swap
+★ найкраще	★ best
+Клацніть урок — підсвітяться всі клітинки, і порожні, і зайняті. Наведіть, щоб побачити причину. Перетягніть урок або клацніть місце, щоб перенести; на зайняте — поміняти місцями. Правою кнопкою — усі дії.	Click a lesson and all cells light up, both empty and occupied. Hover to see the reason. Drag the lesson or click a place to move it; an occupied place means a swap. Right-click for all actions.
+Перейти до плану	Go to the plan
+Розставити вручну	Place by hand
+Поставити на найкраще місце	Put in the best place
+Вільного місця без накладок немає. Спробуйте «Підлаштувати».	There is no free place without clashes. Try “Adjust”.
+Показати в сітці	Show in the grid
+Виправити автоматично	Fix automatically
+Не показувати такі	Don't show these
+Весь тиждень	Whole week
+Скласти заново	Build anew
+Ще немає що розставляти	There is nothing to place yet
+Спочатку заповніть навчальний план: які предмети й скільки годин у кожного класу.	Fill in the curriculum first: which subjects and how many hours each class has.
+Класів: {0}, уроків на тиждень: {1}.	Classes: {0}, lessons per week: {1}.
+Завадить скласти без накладок:	What prevents a timetable without clashes:
+Рядків без учителя: {0}. Скласти можна, але накладки для них не перевірятимуться.	Rows without a teacher: {0}. You can build the timetable, but clashes will not be checked for them.
+Усе готово — натисніть кнопку.	Everything is ready — press the button.
+Показати, де саме	Show where exactly
+Розставте уроки: перетягуйте їх справа	Place the lessons: drag them from the right
+✓ Відмінно, накладок немає	✓ Excellent, no clashes
+✓ Добре, накладок немає	✓ Good, no clashes
+Накладок немає, є що покращити	No clashes, there is room for improvement
+Накладок: {0}	Clashes: {0}
+Не розміщено: {0} год	Not placed: {0} h
+вікон у класів: {0}	gaps in classes: {0}
+повторів предмета за день: {0}	subject repeats in a day: {0}
+вікон у вчителів: {0}	teacher gaps: {0}
+складних наприкінці дня: {0}	hard subjects late in the day: {0}
+пара	pair
+Що зміниться	What will change
+Зауваження ({0})	Notes ({0})
+З'являться, коли в розкладі будуть уроки.	They will appear when there are lessons in the timetable.
+весь розклад	the whole timetable
+Зберегти поточний варіант…	Save the current version…
+Збережені варіанти	Saved versions
+Показати приховані зауваження	Show hidden notes
+Повернутися до цього варіанта	Go back to this version
+Відкрито варіант «{0}».	Version “{0}” opened.
+Зберегти варіант	Save a version
+Назва варіанта	Version name
+до {0:dd.MM}	before {0:dd.MM}
+Розклад очищено.	The timetable was cleared.
+Розклад уже є	There is already a timetable
+«Підлаштувати» виправить його, пересунувши якнайменше уроків.\n«Скласти заново» переставить усе, крім закріплених уроків (зараз їх {0}). Поточний варіант збережеться в меню «⋯ → Збережені варіанти».	“Adjust” fixes it, moving as few lessons as possible.\n“Build anew” rearranges everything except locked lessons (now {0}). The current version is kept in the menu “⋯ → Saved versions”.
+перед перескладанням	before rebuilding
+Виправляти нічого: накладок немає і всі уроки стоять. Щоб зробити зручніше, натисніть «Покращити».	Nothing to fix: there are no clashes and all lessons are placed. To make it more convenient, press “Improve”.
+Програма виправить накладки й поставить нові уроки, пересунувши якнайменше. Решта залишиться на місці. Де можна змінювати?	The program will fix clashes and place new lessons, moving as few as possible. Everything else stays in place. Where may it change things?
+Класи:	Classes:
+Підлаштувати розклад	Adjust the timetable
+Без накладок не вийде	Clashes are unavoidable
+Розклад не може бути без накладок, доки є такі проблеми:	The timetable cannot be free of clashes until these problems are solved:
+Все одно скласти	Build anyway
+Накладок немає ✓ Шукаємо, як зсунути ще менше…	No clashes ✓ Looking for an even smaller change…
+Прибираємо накладки, зсуваючи якнайменше…	Removing clashes, moving as little as possible…
+Накладок немає ✓ Робимо зручніше…	No clashes ✓ Making it more convenient…
+Розставляємо уроки без накладок…	Placing lessons without clashes…
+Досить, залишити так	Enough, keep this
+Зупинити	Stop
+Вікон у вчителів	Teacher gaps
+складних предметів наприкінці дня	hard subjects late in the day
+повторів урозкид	scattered repeats
+Залишилося прибрати накладок: {0}	Clashes left to remove: {0}
+Готово, відмінно	Done, excellent
+Готово, добре	Done, good
+Накладок немає, усі {0} уроків розставлено, вікон у вчителів: {1}. Можна поправити вручну або натиснути «Покращити».	No clashes, all {0} lessons are placed, teacher gaps: {1}. You can edit by hand or press “Improve”.
+Без накладок не вийшло	Could not avoid clashes
+{0}: {1} уроків на {2} вільних місць	{0}: {1} lessons for {2} free slots
+Не розміщено {0} год. 	{0} h not placed. 
+Найтісніше: {0}. Дайте їм більше вільного часу або передайте частину уроків іншому.	The tightest: {0}. Give them more free time or pass some lessons to someone else.
+Спробуйте послабити обмеження вчителів або додати ще один урок на день.	Try relaxing teacher restrictions or adding one more period per day.
+У цих межах виправити не вийшло. Дозвольте змінювати більше днів або класів.	It could not be fixed within these limits. Allow changing more days or classes.
+Кращого варіанта не знайдено.	No better option was found.
+Зміниться уроків: {0} з {1}.	Lessons that will change: {0} of {1}.
+Але в цих межах прибрати всі накладки не вийшло: дозвольте змінювати більше днів або класів.	But not all clashes could be removed within these limits: allow changing more days or classes.
+Але всі накладки прибрати не вийшло.	But not all clashes could be removed.
+Зміни застосовано.	Changes applied.
+Загальні параметри сітки розкладу та правила, за якими програма його складає.	General settings of the timetable grid and the rules used to build it.
+Вводьте лише цифри: 900 стане 09:00, 1425 — 14:25. Час друкується на аркушах розкладу.	Type digits only: 900 becomes 09:00, 1425 becomes 14:25. The time is printed on the timetable sheets.
+Завжди дотримуються: немає накладок у класів, учителів та аудиторій; учитель не ставиться в недоступний час; у класів немає вікон; не перевищується максимум уроків на день. Нижче — побажання, які програма намагається виконати.	Always followed: no clashes for classes, teachers and rooms; a teacher is never put at an unavailable time; classes have no gaps; the daily maximum is not exceeded. Below are the wishes the program tries to fulfil.
+Математика, мова, фізика — ближче до початку дня; музика, мистецтво, фізкультура — ближче до кінця. Складність задається на вкладці «Предмети».	Maths, language and physics closer to the start of the day; music, art and PE closer to the end. Difficulty is set on the “Subjects” tab.
+Ставити уроки парами	Put lessons in pairs
+Два уроки предмета поспіль: 2 години — пара, 3 години — пара й один окремо. Це сильне побажання, але не суворе: якщо пара створює накладку, уроки стануть окремо. Які предмети можна ставити парою, вказується на вкладці «Предмети».	Two lessons of a subject in a row: 2 hours — a pair, 3 hours — a pair and a single one. This is a strong wish, not a strict rule: if a pair causes a clash, the lessons stay separate. Which subjects may be paired is set on the “Subjects” tab.
+Не повторювати предмет протягом дня	Do not repeat a subject during the day
+Крім пар. Уроки одного предмета врозкид по дню програма уникає.	Except for pairs. The program avoids lessons of one subject scattered over the day.
+Чергувати важкі й легкі уроки (пари не враховуються).	Alternate hard and easy lessons (pairs do not count).
+Найважчі дні — вівторок і середа, понеділок і п’ятниця легші.	The hardest days are Tuesday and Wednesday; Monday and Friday are lighter.
+Щоб не було дня з 3 уроків і дня з 7.	So that there is no day with 3 lessons and a day with 7.
+Наприклад, історія в понеділок і четвер, а не в понеділок і вівторок.	For example, history on Monday and Thursday rather than Monday and Tuesday.
+Уроки вчителя йдуть поспіль, без порожніх проміжків.	A teacher's lessons go in a row, without empty periods.
+Складним вважати предмет від	A subject is hard from
+балів	points
+Найбільше уроків на тиждень за класами	Maximum lessons per week by grade
+За цими числами програма попереджає про перевантаження класу. Якщо норми зміняться, виправте їх тут.	The program uses these numbers to warn about an overloaded class. If the norms change, correct them here.
+Перевірте розклад дзвінків	Check the bell schedule
+Встановлено типовий розклад дзвінків.	The default bell schedule was set.
+Підібрати складність	Guess difficulty
+Підібрати складність за назвою предмета	Guess the difficulty from the subject name
+Складність — від 1 (найлегший) до 13 (найважчий). За нею програма ставить важкі уроки зранку й розподіляє навантаження по днях. Колір використовується в програмі та під час друку.	Difficulty goes from 1 (easiest) to 13 (hardest). The program uses it to put hard lessons in the morning and spread the load over the days. The color is used in the program and in print.
+Можна парою	Pairs allowed
+Програма намагатиметься ставити два уроки цього предмета поспіль. Без позначки — не більше одного уроку на день.	The program will try to put two lessons of this subject in a row. Without the tick — no more than one lesson a day.
+Хто веде	Taught by
+«За днем тижня» — для предметів на кшталт фізкультури в манежі, де відповідальна особа залежить від дня, а не від класу.	“By weekday” is for subjects like PE in a sports hall, where the person in charge depends on the day, not on the class.
+Наприклад, спортзал для фізкультури. Важливіша за аудиторію вчителя й класу.	For example, a gym for PE. Takes priority over the teacher's and the class's room.
+Оберіть відповідальну особу на кожен день. Якщо в якийсь день нікого немає, цей предмет того дня не ставиться.	Choose the person in charge for each day. If there is no one on some day, the subject is not placed on that day.
+{0}: відповідальні за днями	{0}: people in charge by day
+{0} — {1} год	{0} — {1} h
+Предмет «{0}» видалено.	Subject “{0}” deleted.
+Роздати аудиторії	Assign rooms
+Створити аудиторію кожному вчителю, у якого її немає	Create a room for every teacher who has none
+Позначте, які предмети вчитель може вести — за цим програма призначає вчителів автоматично. На сітці вкажіть, коли він не може працювати або коли уроки небажані.	Tick the subjects a teacher can teach — the program uses this to assign teachers automatically. On the grid, mark when they cannot work or when lessons are undesired.
+Ім’я	Name
+Прізвище та ім’я	First and last name
+Коротке ім’я для розкладу. Якщо порожньо — друкується повне.	A short name for the timetable. If empty, the full name is printed.
+Оберіть учителя зі списку	Choose a teacher from the list
+Які предмети веде	Subjects taught
+Клік по клітинці: не може → небажано → вільний. Можна протягнути мишею. Правою кнопкою — меню. Клік по дню або номеру уроку змінює весь стовпець чи рядок.	Click a cell: unavailable → undesired → free. You can drag with the mouse. Right-click opens a menu. Clicking a day or a period number changes the whole column or row.
+Не більше уроків на день:	No more lessons per day than:
+Для випадку, коли вчитель вільний увесь день, але 7 уроків — забагато. Які саме уроки залишити, програма вирішить сама.	For when a teacher is free all day but 7 lessons are too many. The program decides which lessons to keep.
+Може чергувати	Can be on duty
+Замінити на іншого…	Replace with another…
+(без імені)	(no name)
+{0} — відповідальна особа: {1}	{0} — in charge: {1}
+{0} год не вміститься: за такого ліміту й вільного часу є місце лише для {1}.	{0} h will not fit: with this limit and free time there is room for only {1}.
+{0} год не вміститься: вільних уроків на тиждень лише {1}.	{0} h will not fit: there are only {1} free periods per week.
+Прибрати предмет	Remove the subject
++ предмет	+ subject
+У плані {0} ще веде «{1}» ({2} год): ці уроки залишилися.	In the plan {0} still teaches “{1}” ({2} h): these lessons stayed.
+Обмеження за часом очищено.	Time restrictions were cleared.
+Ауд. {0}	Room {0}
+В усіх учителів уже є аудиторії.	All teachers already have rooms.
+Роздано аудиторій: {0}. Перевірте, чи збігаються вони зі справжніми.	Rooms assigned: {0}. Check that they match the real ones.
+Учителя «{0}» видалено.	Teacher “{0}” deleted.
+Аудиторія {0} ({1}) зайнята одночасно: {2}	Room {0} ({1}) is used at the same time by: {2}
+Перенесіть один з уроків або змініть йому аудиторію.	Move one of the lessons or give it another room.
+Аудиторія {0} зайнята іншим уроком	Room {0} is taken by another lesson
+Перенесіть один з уроків на вільне місце.	Move one of the lessons to a free place.
+{0}: «{1}» — {2} немає відповідального	{0}: “{1}” — no one is in charge {2}
+Вкажіть відповідального на вкладці «Предмети» або перенесіть урок на інший день.	Set the person in charge on the “Subjects” tab or move the lesson to another day.
+У цей день немає відповідального	No one is in charge on this day
+{0}: складний предмет «{1}» наприкінці дня ({2})	{0}: hard subject “{1}” late in the day ({2})
+Можна поміняти місцями з легшим уроком того ж дня.	You can swap it with an easier lesson of the same day.
+{0}: «{1}» {2} — {3} уроки за день	{0}: “{1}” {2} — {3} lessons in one day
+{0}: «{1}» {2} двічі, але не підряд	{0}: “{1}” twice {2}, but not in a row
+Перенесіть один урок на інший день або поставте уроки поруч.	Move one lesson to another day or put the lessons side by side.
+Предмет повторюється в цей день	The subject repeats on this day
+Перетягніть сюди останній урок цього дня.	Drag the last lesson of this day here.
+{0}: {1} — {2} уроків, а можна не більше {3}	{0}: {1} — {2} lessons, but no more than {3} allowed
+Перенесіть зайвий урок на інший день.	Move the extra lesson to another day.
+Перенесіть один з уроків або призначте іншого вчителя.	Move one of the lessons or assign another teacher.
+Перенесіть урок або змініть доступність учителя.	Move the lesson or change the teacher's availability.
+Це лише побажання — можна залишити.	This is only a wish — you can leave it.
+Перенесіть урок на інший день або збільште ліміт учителя.	Move the lesson to another day or raise the teacher's limit.
+Натисніть «Покращити» — програма спробує зменшити вікна.	Press “Improve” — the program will try to reduce the gaps.
+{0}: {1} год на тиждень — на {2} більше норми ({3}).	{0}: {1} h per week — {2} over the norm ({3}).
+{0}: не вибрано предмет — цей рядок не потрапить у розклад.	{0}: no subject chosen — this row will not get into the timetable.
+{0}: не вказано жодного відповідального за днями тижня.	{0}: no person in charge is set for any weekday.
+{0}: {1} год, а відповідальні є лише {2} дн. на тиждень.	{0}: {1} h, but there are people in charge on only {2} days a week.
+{0}: {1} год, а за ліміту {2} на день вміститься лише {3}.	{0}: {1} h, but with the limit of {2} per day only {3} fit.
+з {0:dd.MM}	from {0:dd.MM}
+Додатковий урок	Extra lesson
+У класу вже є: {0}	The class already has: {0}
+{0} веде урок у {1}	{0} teaches in {1}
+Аудиторія {0} зайнята	Room {0} is taken
+{0} урок: у {1} кілька занять одразу	period {0}: {1} has several activities at once
+{0} урок: {1} одночасно у {2}	period {0}: {1} is in {2} at the same time
+{0} урок: аудиторія {1} зайнята кількома класами	period {0}: room {1} is taken by several classes
+{0}: {1} чергує вранці, але в цей час не може	{0}: {1} has morning duty but is unavailable then
+{0}: {1} чергує вранці, але уроків у цей день не має	{0}: {1} has morning duty but no lessons that day
+{0}: {1} чергує вранці, але перший урок аж о {2}	{0}: {1} has morning duty, but the first lesson is only at {2}
+{0}: {1} перевіряє ДЗ, але в цей час не може	{0}: {1} supervises homework but is unavailable then
+{0}: {1} перевіряє ДЗ, але уроків у цей день не має	{0}: {1} supervises homework but has no lessons that day
+{0}: {1} на виконанні ДЗ, але в цей час має урок	{0}: {1} supervises homework time but has a lesson then
+Розклад змінився: оберіть іншого або натисніть «Розподілити чергових».	The timetable has changed: choose someone else or press “Assign duties”.
+Тут пара: вона не вміститься на звільнене місце	There is a pair here: it will not fit into the freed place
+Не можна: {0} немає відповідального за «{1}»	Not possible: no one is in charge of “{1}” {0}
+Не можна: {0} не може працювати ({1})	Not possible: {0} cannot work ({1})
+Не можна: {0} вже має урок ({1})	Not possible: {0} already has a lesson ({1})
+Не можна: {0} веде урок у {1} ({2})	Not possible: {0} teaches in {1} ({2})
+Можна, але для {0} це небажаний час	Possible, but this is an undesired time for {0}
+Не можна: аудиторія {0} зайнята ({1})	Not possible: room {0} is taken ({1})
+Не можна: у {0} буде {1} уроків за день, а можна не більше {2}	Not possible: {0} will have {1} lessons a day, but no more than {2} allowed
+Можна, але у {0} з'явиться вікно ({1})	Possible, but {0} will get a gap ({1})
+Можна, але урок звідси піде в «Не розміщено»	Possible, but the lesson from here goes to “Not placed”
+Можна, але «{0}» буде за день не підряд або тричі	Possible, but “{0}” will be scattered or three times that day
+Можна, але «{0}» буде двічі за день	Possible, but “{0}” will be twice that day
+Можна, але у {0} з'явиться вікно	Possible, but {0} will get a gap
+Можна, але складний предмет «{0}» буде наприкінці дня	Possible, but the hard subject “{0}” will be late in the day
+Можна — стане навіть краще	Possible — it will even be better
+Можна поміняти місцями	Can be swapped
+не стояв	was not placed
+не розміщено	not placed
+Виконання ДЗ	Homework time
+ДЗ {0}	HW {0}
+ДЗ	HW
+Виконання ДЗ · {0}	Homework time · {0}
+Рамкою виділено зміни проти звичайного розкладу.	Frames mark the changes from the usual timetable.
+відп. {0}	{0} in charge
+Аудиторія класу: {0}	Class room: {0}
+   ·   Аудиторія: {0}	   ·   Room: {0}
+Черговий {0}–{1}: {2}	On duty {0}–{1}: {2}
+{0} урок: не вказано кінець.	period {0}: the end is missing.
+{0} урок: не вказано початок.	period {0}: the start is missing.
+{0} урок: час введено не до кінця.	period {0}: the time is incomplete.
+{0} урок закінчується о {1}, а починається о {2}.	period {0} ends at {1} but starts at {2}.
+{0} урок починається о {1}, а {2} урок закінчується о {3}.	period {0} starts at {1}, but period {2} ends at {3}.
+копія до оновлення	copy before update
+Не вдалося запустити програму:\n\n{0}	Could not start the program:\n\n{0}
+20 хв	20 min
+45 хв	45 min
+1 год	1 hr
+1,5 год	1.5 hr
+2 год	2 hr
+3 год	3 hr
+не важливо	doesn't matter
+до уроків	before lessons
+після уроків	after lessons
+Чи можна ставити вранішнє чергування. Клік змінює всі дні.	Whether morning duty can be assigned. A click changes all days.
+Чи може залишатися на перевірку ДЗ. Клік змінює всі дні.	Whether they can stay to check homework. A click changes all days.
+Вранішнє чергування	Morning duty
+Перевірка ДЗ після уроків	Homework check after lessons
+чергування	duty
+Черговий: {0}	On duty: {0}
+Змінити можна на вкладці «Чергування».	You can change this on the "Duties" tab.
+Спільний урок: {0}	Joint lesson: {0}
+Провести разом з іншим класом…	Teach together with another class…
+Разом із	Together with
+Спільний урок для кількох класів: один учитель, одна аудиторія, один час. Це не вважається накладкою.	One lesson shared by several classes: one teacher, one room, one time. It does not count as a clash.
+Спочатку оберіть предмет.	Choose a subject first.
+З ким разом проходить «{0}» у {1}? Один учитель, одна аудиторія й один час. У вчителя такий урок рахується один раз.	Who takes "{0}" together with {1}? One teacher, one room and one time. It counts once in the teacher's hours.
+Щоб повернути окремі уроки, зніміть усі позначки.	To get separate lessons back, clear all the ticks.
+Спільний урок	Joint lesson
+Зберегти	Save
+Спільний урок: {0}.	Joint lesson: {0}.
+Уроки знову окремі.	The lessons are separate again.
+Хто зустрічає дітей до початку уроків.	Who meets the children before lessons start.
+Після всіх уроків: черговий перевіряє домашнє завдання своїх класів.	After all lessons: the teacher on duty checks the homework of their classes.
+Уроки в класу вже закінчилися, а в інших ще тривають: клас робить домашнє завдання разом із вільним учителем.	The class has finished its lessons while others are still studying: it does homework with a free teacher.
+Черговий може чекати не довше	The teacher on duty can wait no longer than
+Час між своїм уроком і чергуванням. Хто мав би чекати довше, того програма не ставить.	Time between the teacher's own lesson and the duty. Anyone who would have to wait longer is not assigned.
+Чергує лише той, хто цього дня й так має уроки: спеціально приїжджати не треба. Якщо ніхто не підходить, місце лишається порожнім. Кого не можна ставити до чи після уроків, позначте на вкладці «Учителі».	Only people who already have lessons that day are put on duty: nobody has to come in specially. If no one fits, the place stays empty. Mark who cannot come before or stay after lessons on the "Teachers" tab.
+нікого не призначено	nobody assigned
+ніхто не підходить	nobody fits
+чергувань: {0}	duties: {0}
+Підходять	Suitable
+Не підходять	Not suitable
+Чергування та домашні завдання	Duties and homework
+Кількість уроків на тиждень	Number of lessons per week
+Дата, коли сформовано аркуш	Date the sheet was created
+забагато схожих предметів за день: {0}	too many related subjects in a day: {0}
+приїзд заради одного уроку: {0}	coming in for a single lesson: {0}
+Не викликати вчителя заради одного уроку	Don't call a teacher in for a single lesson
+Програма збирає уроки вчителя так, щоб не доводилося приїжджати на єдиний урок, наприклад лише на виховну годину.	The program groups a teacher's lessons so that they don't have to come in for just one, for example only for the class hour.
+Нова група	New group
+Групи схожих предметів	Groups of related subjects
+Предмети однієї групи програма рахує разом: наприклад, алгебра й геометрія або англійська та підготовка до НМТ. У класу їх буде не більше вказаного числа на день. Склад і ліміт задаєте ви.	Subjects in one group are counted together: for example, algebra and geometry, or English and exam preparation. A class gets no more than the given number of them per day. You choose the subjects and the limit.
+Група схожих предметів	Group of related subjects
+без групи	no group
++ Нова група	+ New group
+Група {0}	Group {0}
+Схожі предмети: {0}. Об'єднати, щоб не збиралися по три за день?	Related subjects: {0}. Group them so that three don't end up on one day?
+Об'єднати	Group them
+Не пропонувати	Don't suggest
+Назва групи	Group name
+Розформувати групу	Disband group
+Групу «{0}» розформовано, предмети залишилися.	Group "{0}" was disbanded, the subjects are still there.
+не більше	no more than
+уроків на день	lessons per day
+Прибрати з групи	Remove from group
+{0}: {1} — {2} уроки з групи «{3}» за день ({4})	{0}: {1} — {2} lessons from group "{3}" in one day ({4})
+Для цієї групи вказано не більше {0} на день. Перенесіть один урок або натисніть «Покращити».	This group is limited to {0} per day. Move one lesson or click "Improve".
+Забагато уроків групи «{0}» за день	Too many lessons of group "{0}" in a day
+{0}: {1} лише один урок ({2})	{0}: {1} has only one lesson ({2})
+{0}-й	lesson {0}
+Доводиться приїжджати заради одного уроку. Перенесіть його на день, коли є інші уроки, або натисніть «Покращити».	They have to come in for a single lesson. Move it to a day with other lessons or click "Improve".
+Схожі предмети: {0}. Щоб вони не збиралися по три за день, об'єднайте їх у групу на вкладці «Предмети».	Related subjects: {0}. To keep three of them from landing on one day, group them on the "Subjects" tab.
+{0} хв	{0} min
+{0} год {1} хв	{0} hr {1} min
+цього дня немає уроків, довелося б приїжджати спеціально	no lessons that day, would have to come in specially
+не може приходити до уроків цього дня	cannot come before lessons that day
+цього дня приходить пізніше, перший урок о {0}	comes later that day, first lesson at {0}
+перший урок о {0}	first lesson at {0}
+урок уже о {0}	a lesson already at {0}
+перший урок аж о {0}, довелося б чекати {1}	first lesson only at {0}, would have to wait {1}
+перший урок о {0}, чекати {1}	first lesson at {0}, waits {1}
+не може залишатися після уроків цього дня	cannot stay after lessons that day
+останній урок до {0}	last lesson ends at {0}
+після {0} не може бути в школі	cannot be at school after {0}
+ще має урок до {0}	still has a lesson until {0}
+уроки закінчуються о {0}, довелося б чекати {1}	lessons end at {0}, would have to wait {1}
+останній урок до {0}, чекати {1}	last lesson ends at {0}, waits {1}
+у цей час веде урок	teaching at this time
+у цей час не може бути в школі	cannot be at school at this time
+перший урок лише о {0}, довелося б приходити раніше	first lesson only at {0}, would have to come in early
+має вікно між уроками	has a gap between lessons
+одразу після своїх уроків	right after their own lessons
+чергування вранці	morning duty
+перевірка ДЗ	homework check
+виконання ДЗ, {0} урок	homework, lesson {0}
+{0}: {1} — нікого не призначено	{0}: {1} — nobody assigned
+Ніхто не підходить без спеціального приїзду. Оберіть людину вручну або дозвольте довше чекати.	Nobody fits without coming in specially. Choose someone by hand or allow a longer wait.
+Оберіть іншу людину або натисніть «Розподілити чергових».	Choose someone else or press “Assign duties”.
+Тут спільний урок {0}: обмін зачепить інший клас	This is a joint lesson {0}: the swap would affect the other class
+Можна, але уроків групи «{0}» за день буде більше {1}	Possible, but there would be more than {1} lessons of group "{0}" in a day
+Можна, але {0} приїжджатиме заради одного уроку	Possible, but {0} would come in for a single lesson
+разом з {0}	together with {0}
+Перевірка ДЗ · {0}	Homework check · {0}
+Аудиторія: {0}	Room: {0}
+у цей час уже чергує	already on duty at this time
+На деякі чергування нікого поставити. Наведіть курсор на ⚠, щоб побачити причини.	Nobody is available for some duties. Hover over ⚠ to see why.
+класів на одного, не більше	classes per person, at most
+Якщо класів більше, програма ставить другого вільного вчителя.	If there are more classes, another free teacher is added.
+Підбирати вільну аудиторію урокам, де її не вказано	Pick a free room for lessons that have none
+Для вчителів без власного кабінету. Програма ставить будь-яку вільну аудиторію й змінює її, коли урок переноситься. Спортзал, комп’ютерний клас та інші аудиторії, закріплені за предметом, не займає.	For teachers without their own room. The program picks any free room and changes it when the lesson moves. The gym, computer lab and other rooms assigned to a subject are never taken.
+Чергових замінено: {0}.	Duty changes made: {0}.
+Замінити ніким: ніхто інший не підходить або чергового закріплено.	No replacement found: nobody else fits, or the person is locked.
+Чергування оновлено під новий розклад, змінено: {0}.	Duties were updated for the new timetable, changed: {0}.
+ще один учитель, {0} урок	one more teacher, lesson {0}
+Аудиторію не вказано: {0} год на тиждень ({1})	No room set: {0} hr per week ({1})
+Складні предмети наприкінці дня: {0}	Hard subjects late in the day: {0}
+Вікна у вчителів: {0}	Teacher gaps: {0}
+Чергувань без людини: {0}	Unassigned duties: {0}
+Схожі підказки: {0}	Similar tips: {0}
+Натисніть, щоб побачити всі.	Click to see them all.
+Порожньо — аудиторія вчителя, предмета або класу	Empty — the room of the teacher, subject or class
+Необов’язковий крок. Якщо аудиторії задано, програма не поставить два уроки в одну. Аудиторія уроку обирається так: вказана в навчальному плані → аудиторія вчителя → аудиторія предмета → аудиторія класу. Предмети з позначкою «Лише тут» (спортзал) завжди у своїй.	An optional step. If rooms are set, the program will not put two lessons into one. The room of a lesson is chosen like this: set in the curriculum → the teacher's room → the subject's room → the class's room. Subjects marked “Only here” (gym) always use their own.
+Аудиторія {0} майже повна: {1} з {2} год ({3}). Через це можуть з’являтися вікна.	Room {0} is almost full: {1} of {2} h ({3}). This may cause gaps in the timetable.
+Для вчителів без власної аудиторії. Якщо у вчителя є своя, урок буде в нього.	For teachers without a room of their own. If the teacher has one, the lesson is held there.
+Лише тут	Only here
+Урок можливий тільки в цій аудиторії, навіть якщо вчитель має свою: спортзал, комп’ютерний клас, лабораторія.	The lesson is possible only in this room, even if the teacher has their own: a gym, a computer class, a laboratory.
+Перестановкою не виправити. {0}	Rearranging will not fix this. {0}
+Дайте комусь із них іншу. Вільні: {0}	Give one of them another room. Free: {0}
+Дайте комусь із них іншу або додайте нову на вкладці «Аудиторії».	Give one of them another room or add a new one on the “Rooms” tab.
+Аудиторія {0} переповнена: {1} год на тиждень, а вміщується {2} ({3}).	Room {0} is overfull: {1} h a week, but only {2} fit ({3}).
+вільна	free
+({0} з {1})	({0} of {1})
+Буде створено новий проєкт «{0}» з класами: {1}.\n\nКласи переводяться далі разом із класними керівниками. План кожного класу береться з торішнього плану тієї ж паралелі — вам залишиться виправити те, що змінилося. Розклад складається заново. Файл минулого року не зміниться.	A new project “{0}” will be created with classes: {1}.\n\nClasses move up together with their class teachers. The curriculum of each class is taken from last year's curriculum of the same grade — you only need to fix what has changed. The timetable is built anew. Last year's file will not change.
+(2 гр.)	(group 2)
+не вказано	not set
+Створіть паралелі й літери, вкажіть класного керівника. Предмети, години й аудиторії класу задаються на вкладці «Навчальний план».	Create grades and letters, set the class teacher. Subjects, hours and rooms of a class are set on the “Curriculum” tab.
+Скільки уроків кожного предмета на тиждень у класу, хто їх веде і в якій аудиторії. «Пари»: «Авто» — програма сама намагається ставити по два уроки поспіль, число — рівно стільки пар. «Групи» — клас ділиться навпіл, у другої групи свій учитель.	How many lessons of each subject a class has per week, who teaches them and in which room. “Doubles”: “Auto” — the program tries to place two lessons in a row, a number — exactly that many doubles. “Groups” — the class is split in half, the second group has its own teacher.
+Де проходить урок. Після вибору програма запропонує поставити так само в інших класах. Новому рядку вчителя одразу ставиться його звична аудиторія.	Where the lesson takes place. After you choose a room, the program offers to set the same one in other classes. A new row gets the teacher's usual room at once.
+Аудиторія 2 гр.	Room, gr. 2
+Така сама аудиторія в інших класах…	Same room in other classes…
+{0} поставити ще:	Also set {0} for:
+{0} поставлено в рядках плану: {1}.	{0} set in curriculum rows: {1}.
+«{0}» в інших класах ({1})	“{0}” in other classes ({1})
+усі уроки: {0} ({1})	all lessons: {0} ({1})
+Порожніх аудиторій у плані немає.	There are no empty rooms in the curriculum.
+Заповнено аудиторій: {0}.	Rooms filled in: {0}.
+Залишилося порожніх: {0}. Додайте аудиторії або вкажіть їх самі.	Still empty: {0}. Add rooms or set them yourself.
+Заповнити порожні аудиторії у всіх класах	Fill in empty rooms in all classes
+Паралелі та літери, класний керівник	Grades and letters, class teacher
+Скільки годин кожного предмета в кожного класу, хто веде і в якій аудиторії	How many hours of each subject a class has, who teaches it and in which room
+Необов’язковий крок. Тут лише список аудиторій і хто в них займається. Аудиторію уроку вказують в одному місці — на вкладці «Навчальний план». Два уроки в одну програма не поставить.	An optional step. This is only the list of rooms and who uses them. The room of a lesson is set in one place — on the “Curriculum” tab. The program will not put two lessons into one room.
+Для рядків плану, де аудиторія порожня. Програма ставить будь-яку вільну й змінює її, коли урок переноситься. Спортзал не займає.	For curriculum rows where the room is empty. The program picks any free room and changes it when the lesson is moved. It does not use the gym.
+Хто тут займається, год	Who uses it, hours
+Поставте комусь із них іншу в навчальному плані. Вільні: {0}	Give one of them another room in the curriculum. Free: {0}
+Поставте комусь із них іншу в навчальному плані.	Give one of them another room in the curriculum.
+Друга група	Second group
+Клас ділиться на дві групи. Предмет, учитель і аудиторія другої групи з’являться другим рядком.	The class is split into two groups. The subject, teacher and room of the second group appear on a second line.
+Спільний урок для кількох класів: один учитель, одна аудиторія, один час. Якщо позначено «Групи», змішуються групи: наприклад, сильна й слабка з учнів двох класів.	A lesson shared by several classes: one teacher, one room, one time. If “Groups” is ticked, the groups are mixed: for example, a strong and a weak one made of pupils from two classes.
+З ким змішати групи «{0}» у {1}? Учні всіх позначених класів діляться на дві спільні групи (1 гр. — {2}, 2 гр. — {3}). Обидві займаються в один час.	Which classes should be mixed with the “{0}” groups of {1}? Pupils of all ticked classes are divided into two shared groups (gr. 1 — {2}, gr. 2 — {3}). Both have the lesson at the same time.
+Потрібні дві групи з учнів різних класів, наприклад сильна й слабка? Спершу позначте в цьому рядку «Групи» і вкажіть другого вчителя.	Need two groups with pupils from different classes, for example a strong and a weak one? First tick “Groups” in this row and choose the second teacher.
+Заповнити порожні	Fill empty places
+Програма поставить людей лише на порожні місця. Решту не змінить.	The program puts people only in empty places. Nothing else changes.
+Розподілити заново	Distribute again
+Щоразу інший, так само чесний варіант. Ті, кого ви поставили самі, залишаться.	A different but equally fair option each time. People you placed yourself stay.
+Очистити	Clear
+Прибрати всіх чергових, щоб розставити вручну.	Remove everyone from duty to arrange it by hand.
+Налаштування чергувань	Duty settings
+Програма ставить лише тих, хто цього дня й так має уроки. Кого не можна ставити до чи після уроків, позначте на вкладці «Учителі».	The program only picks people who have lessons that day anyway. Mark who cannot stay before or after lessons on the “Teachers” tab.
+Учителі й чергування	Teachers and duties
+Число — скільки чергувань на тиждень. Перетягніть сюди чергового, щоб прибрати його.	The number shows duties per week. Drag a person here to remove them from duty.
+Увімкніть потрібні чергування в налаштуваннях вище.	Turn on the duties you need in the settings above.
+Поставлено вручну: програма не змінить	Placed by hand: the program will not change it
+Змінити класи	Change classes
+Вибрати зі списку…	Choose from the list…
+{0}: натискайте зелені місця, щоб поставити; ще раз — прибрати. Esc — завершити.	{0}: click green places to assign, click again to remove. Esc — finish.
+Порожніх місць: {0}.	Empty places: {0}.
+Натисніть місце, щоб вибрати людину, або перетягніть учителя зі списку праворуч. Кого поставили ви, того програма не змінює.	Click a place to choose a person, or drag a teacher from the list on the right. The program does not change people you placed yourself.
+Ще не чергує	No duties yet
+Нікому не дозволено чергувати: позначте людей у «Хто чергує».	Nobody is allowed to be on duty: tick people in “Who is on duty”.
+{0} поставлено, але зверніть увагу: {1}.	{0} assigned, but note: {1}.
+— нікого —	— nobody —
+Лишилося порожніх місць: {0}. Туди ніхто не підходить, але можна поставити вручну.	Places left empty: {0}. Nobody suits them, but you can assign someone by hand.
+Усі місця заповнено.	All places are filled.
+Чергових прибрано.	Duties cleared.
+Є вільні вчителі: поставте когось вручну або натисніть «Заповнити порожні».	There are free teachers: assign someone by hand or click “Fill empty places”.
+Оберіть іншу людину або натисніть «Розподілити заново».	Choose another person or click “Distribute again”.
+Домашні завдання: виконання й перевірка	Homework: doing and checking
+Ще {0} год поза нормою (наприклад, фізкультура).	Another {0} h outside the norm (e.g. PE).
+Кілька на вибір…	Several to choose from…
+програма візьме вільну	the program takes a free one
+Позначте аудиторії, у яких може проходити урок. Програма поставить його в ту, що вільна в цей час.	Tick the rooms where the lesson can take place. The program will put it in whichever is free at that time.
+Аудиторія на вибір	Choice of rooms
+Спільний урок для кількох класів (один учитель, аудиторія й час) або різні уроки різних класів в один час (у 9А IT — у 9Б англійська).	A joint lesson for several classes (one teacher, room and time) or different lessons of different classes at the same time (IT in 9A while 9B has English).
+Спільний урок з іншим класом…	Joint lesson with another class…
+В один час з уроком іншого класу…	At the same time as another class's lesson…
+Спочатку оберіть предмет і години.	Choose the subject and hours first.
+В інших класах немає уроків на {0} год і більше.	Other classes have no lessons with {0} h or more.
+Які уроки інших класів мають іти в той самий час, що й «{0}» у {1} ({2} год)? Кожен клас на своєму уроці, зі своїм учителем і в своїй аудиторії.	Which lessons of other classes should take place at the same time as "{0}" in {1} ({2} h)? Each class has its own lesson, teacher and room.
+{0} з {1} год	{0} of {1} h
+Якщо в позначеному рядку годин більше, потрібні години стануть окремим рядком, решта залишиться як була. Щоб повернути окремі уроки, зніміть усі позначки.	If a ticked row has more hours, the needed hours become a separate row and the rest stays as it was. To make the lessons separate again, untick everything.
+Уроки в один час	Lessons at the same time
+В один час: {0}.	At the same time: {0}.
+Поза нормою	Outside norm
+Уроки предмета не входять у тижневу норму класу (як фізкультура). У розклад вони однаково потрапляють.	Lessons of this subject do not count toward the class's weekly norm (like PE). They are still placed in the timetable.
+Уроки «в один час» ({0}) мають різну кількість годин — програма ставить їх окремо. Зробіть години однаковими.	Lessons "at the same time" ({0}) have different numbers of hours, so the program places them separately. Make the hours equal.
+на вибір	to choose
+Аудиторіям {0} разом не вистачає місця: {1} год на тиждень, а вміщується {2}.	Rooms {0} together do not have enough space: {1} h per week, but {2} fit.
+ (у нормі — {0})	 (in norm: {0})
+{0} ({1}) год	{0} ({1}) h
+Копіюю файли…	Copying files…
+Створюю ярлики…	Creating shortcuts…
+Реєструю програму…	Registering the program…
+шкільний розклад	school timetable
+Видаляю ярлики…	Removing shortcuts…
+Видаляю записи в системі…	Removing system entries…
+Видаляю файли…	Removing files…
+Шкільний розклад	School timetable
+Розклад Scheduler	Scheduler timetable
+Видалення Scheduler	Uninstall Scheduler
+Встановлення Scheduler	Scheduler Setup
+Шкільний розклад · версія {0}	School timetable · version {0}
+На комп'ютері вже є версія {0}. Її буде оновлено до {1} — ваші розклади й налаштування залишаться.	Version {0} is already installed. It will be updated to {1} — your timetables and settings will stay.
+Версію {0} уже встановлено. Можна встановити її ще раз, якщо програма працює неправильно.	Version {0} is already installed. You can install it again if the program does not work properly.
+Встановлено новішу версію {0}. Якщо продовжити, її буде замінено на старішу {1}.	A newer version {0} is installed. If you continue, it will be replaced with the older {1}.
+Папка: {0}	Folder: {0}
+Оновити	Update
+Перевстановити	Reinstall
+Програма для складання шкільного розкладу. Встановлюється лише для вас — права адміністратора не потрібні.	A program for making school timetables. It is installed just for you — no administrator rights needed.
+Папка встановлення	Install folder
+Змінити…	Change…
+Ярлик на робочому столі	Desktop shortcut
+Відкривати файли .scheduler цією програмою	Open .scheduler files with this program
+Встановити	Install
+Оновлення…	Updating…
+Встановлення…	Installing…
+Чекаю, поки закриється Scheduler…	Waiting for Scheduler to close…
+Scheduler зараз відкрито. Закрийте програму — встановлення продовжиться саме.	Scheduler is open right now. Close the program — setup will continue by itself.
+Scheduler оновлено до версії {0}.	Scheduler has been updated to version {0}.
+Scheduler встановлено. Його можна знайти в меню «Пуск».	Scheduler is installed. You can find it in the Start menu.
+Видалити Scheduler з комп'ютера?	Remove Scheduler from this computer?
+Ваші файли розкладів (.scheduler) залишаться там, де ви їх зберегли.	Your timetable files (.scheduler) will stay where you saved them.
+Видалити	Remove
+Видалення…	Removing…
+Scheduler зараз відкрито. Закрийте програму — видалення продовжиться саме.	Scheduler is open right now. Close the program — removal will continue by itself.
+Scheduler видалено.	Scheduler has been removed.
+Готово!	Done!
+Запустити Scheduler	Launch Scheduler
+Не вдалося завершити.	Could not finish.
+Вийшла нова версія {0} (у вас {1}). Оновити зараз? Ваші розклади й налаштування залишаться.	A new version {0} is out (you have {1}). Update now? Your timetables and settings will stay.
+Є оновлення	Update available
+Завантажую оновлення…	Downloading the update…
+Не вдалося завантажити оновлення: {0}	Could not download the update: {0}
+Групи міняються предметами…	Groups swap subjects…
+Клас ділиться на дві групи: поки одна на «{0}», інша на «{1}», потім навпаки. Вкажіть, скільки годин кожного предмета має кожен учень, — рядки плану програма складе сама.	The class is split into two groups: while one has "{0}", the other has "{1}", then they swap. Enter how many hours of each subject every student has — the program will make the plan rows itself.
+год на тиждень	h per week
+1 група	Group 1
+2 група	Group 2
+той самий учитель	the same teacher
+Змішати групи з іншими класами (наприклад, слабкі 9А і 9Б — одна група, сильні — друга):	Mix the groups with other classes (e.g. the weaker halves of 9A and 9B form one group, the stronger — another):
+Разом із: {0}.	Together with: {0}.
+У плані буде: {0}.	The plan will have: {0}.
+Старі рядки «{0}» і «{1}» цих класів буде замінено.	The old "{0}" and "{1}" rows of these classes will be replaced.
+Групи міняються предметами	Groups swap subjects
+Скласти рядки	Make the rows
+Готово: групи міняються «{0}» і «{1}».	Done: the groups swap "{0}" and "{1}".
+Не вибрано вчителя 2 групи для «{0}».	Group 2 teacher for "{0}" is not chosen.
+1 гр.: {0} · 2 гр.: {1} · {2}: {3}	Group 1: {0} · group 2: {1} · {2}: {3}
+{0} + {1} год	{0} + {1} h
+разом із {0}	together with {0}
+Налаштувати	Set up
+Прибрати?	Remove?
+Прибрати «{0} ⇄ {1}» з плану ({2})? Уроки зникнуть і з розкладу.	Remove "{0} ⇄ {1}" from the plan ({2})? The lessons will disappear from the timetable too.
+Прибрано.	Removed.
+Клас ділиться на дві групи: поки одна на першому предметі, друга на другому, потім навпаки. Вкажіть, скільки годин кожного предмета має кожен учень.	The class is split into two groups: while one has the first subject, the other has the second, then they swap. Enter how many hours of each subject every student has.
+той самий учитель і аудиторія	the same teacher and room
+Змішати групи {0} з іншими класами (наприклад, слабкі 9А і 9Б — одна група, сильні — друга):	Mix the groups of {0} with other classes (e.g. the weaker halves of 9A and 9B form one group, the stronger — another):
+Як це виглядає за тиждень (кожна клітинка — урок):	What the week looks like (each cell is a lesson):
+Оберіть два різні предмети.	Choose two different subjects.
+Групи міняються: {0} і {1}.	Groups swap: {0} and {1}.
+весь клас разом	whole class together
+обидві групи	both groups
+міняються	swap
+Кожен учень: {0} — {1} год, {2} — {3} год.	Every student: {0} — {1} h, {2} — {3} h.
+Учителі: {0}.	Teachers: {0}.
+Групи змішані: {0}.	Mixed groups: {0}.
+1 група, «{0}»	group 1, "{0}"
+2 група, «{0}»	group 2, "{0}"
+Не вибрано вчителя: {0}.	No teacher chosen: {0}.
+У двох груп один учитель — так в один час не вийде.	Both groups have the same teacher — that cannot work at the same time.
+{0}: {1} (1 гр.), {2} (2 гр.)	{0}: {1} (group 1), {2} (group 2)
+кожен клас окремо	each class separately
+Збережено окремими файлами: {0}	Saved as separate files: {0}
+{0}: {1} уроки з {2}-го	{0}: {1} lessons start from period {2}
+Це не вікно: діти просто приходять пізніше.	This is not a gap: the students simply come later.
+Завантажую оновлення… {0}%	Downloading the update… {0}%
+файл пошкоджено, спробуйте ще раз	the file is damaged, please try again
