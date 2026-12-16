@@ -68,9 +68,3 @@ publish\Scheduler.exe --selftest <output folder> --lang=en
 Translations are in `src/ScheduleCreator.Core/Localization`.
 
 The timetable is found with the CP-SAT solver from [Google OR-Tools](https://developers.google.com/optimization) (Apache 2.0) and refined by simulated annealing.
-
-### Making a release
-
-1. Raise `<Version>` in `src/ScheduleCreator.App/ScheduleCreator.App.csproj`.
-2. Run `bash tools/make_installer.sh` in Git Bash.
-3. Create a release tagged `v<version>` and attach **both** files from `installer`: the setup file and `version.json`. The update check needs both.
