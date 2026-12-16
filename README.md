@@ -68,3 +68,7 @@ publish\Scheduler.exe --selftest <output folder> --lang=en
 Translations are in `src/ScheduleCreator.Core/Localization`.
 
 The timetable is found with the CP-SAT solver from [Google OR-Tools](https://developers.google.com/optimization) (Apache 2.0) and refined by simulated annealing.
+
+## License
+
+[GNU GPL 3.0](LICENSE) or later. You may use, change and share the program; if you distribute a modified version, its source code must be available under the same license. See [NOTICE.md](NOTICE.md) for the additional permission for QuestPDF and the list of third-party components.
