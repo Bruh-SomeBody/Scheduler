@@ -768,3 +768,6 @@ Scheduler видалено.	Scheduler has been removed.
 Це не вікно: діти просто приходять пізніше.	This is not a gap: the students simply come later.
 Завантажую оновлення… {0}%	Downloading the update… {0}%
 файл пошкоджено, спробуйте ще раз	the file is damaged, please try again
+{0}: {1}-й урок {2}, а в класу їх не більше {3}	{0}: period {1} {2}, but this class may have no more than {3}
+Перенесіть урок ближче до початку дня.	Move the lesson closer to the start of the day.
+Можна, але в класу {0} не більше {1} уроків на день, а це {2}-й	Allowed, but class {0} has at most {1} lessons a day and this is period {2}

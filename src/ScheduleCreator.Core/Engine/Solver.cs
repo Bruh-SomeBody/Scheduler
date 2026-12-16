@@ -16,7 +16,7 @@ public enum SolveMode
 public sealed class SolveOptions
 {
     public SolveMode Mode { get; set; } = SolveMode.Fresh;
-    public int Threads { get; set; } = Math.Clamp(Environment.ProcessorCount - 1, 1, 8);
+    public int Threads { get; set; } = Math.Clamp(Environment.ProcessorCount - 1, 1, 15);
     public int Seed { get; set; } = Environment.TickCount;
     /// <summary>Предохранитель: дольше не искать. Обычно поиск останавливается сам.</summary>
     public TimeSpan MaxTime { get; set; } = TimeSpan.FromSeconds(120);
@@ -49,7 +49,7 @@ public static class Solver
         var sw = Stopwatch.StartNew();
         var threads = Math.Max(1, opt.Threads);
         var adjust = opt.Mode == SolveMode.Adjust;
-        if (adjust) m.W.Moved = 1_500;
+        if (adjust) m.W.Moved = 4_000;
 
         var gate = new object();
         int[]? best = null;
@@ -84,6 +84,48 @@ public static class Solver
             }
         }
 
+        // точный поиск после первого раунда отжига; следующие раунды доводят мелочи
+        var exact = false;
+        void Exact()
+        {
+            var left = opt.MaxTime - sw.Elapsed;
+            if (ct.IsCancellationRequested || left < TimeSpan.FromSeconds(2)) return;
+            var from = sw.Elapsed;
+            var was = fraction;
+            using var done = new CancellationTokenSource();
+            var tick = Task.Run(async () =>
+            {
+                while (!done.IsCancellationRequested)
+                {
+                    lock (gate) { fraction = was + (0.95 - was) * (1 - Math.Exp(-(sw.Elapsed - from).TotalSeconds / 20)); Publish(false); }
+                    try { await Task.Delay(300, done.Token); } catch (OperationCanceledException) { }
+                }
+            }, CancellationToken.None);
+            try
+            {
+                void Found(int[] pos) => Offer(pos, Score(m, pos), 0);
+                int[]? hint;
+                lock (gate) hint = (int[]?)best?.Clone();
+                var limit = TimeSpan.FromSeconds(Math.Min(75, left.TotalSeconds * 0.8));
+                var patience = TimeSpan.FromSeconds(Math.Clamp(m.Units.Length / 25.0, 8, 12));
+                // сначала без уступок; не выходит — разрешаем прийти позже, и только потом остальное
+                foreach (var rules in new[] { ExactSolver.Strict.All, ExactSolver.Strict.LateStart, ExactSolver.Strict.None })
+                {
+                    var rest = limit - (sw.Elapsed - from);
+                    if (ct.IsCancellationRequested || rest < TimeSpan.FromSeconds(1)) break;
+                    if (rules != ExactSolver.Strict.None) rest *= 0.6;
+                    var res = ExactSolver.Solve(m, rules, rules == ExactSolver.Strict.None ? hint : null, opt.Seed, threads, rest, patience, ct, Found);
+                    if (res is null) continue;
+                    Found(res);
+                    exact = true;
+                    break;
+                }
+            }
+            // не загрузилась библиотека или данные не складываются без накладок — остаётся отжиг
+            catch (Exception ex) when (ex is DllNotFoundException or TypeInitializationException or BadImageFormatException or EntryPointNotFoundException) { Debug.WriteLine(ex); }
+            finally { done.Cancel(); tick.Wait(); }
+        }
+
         // длина раунда — по размеру школы
         var roundTime = TimeSpan.FromSeconds(Math.Clamp(m.Units.Length / 100.0, adjust ? 1.0 : 1.5, 8));
         var round = 0;
@@ -104,11 +146,11 @@ public static class Solver
                 var rng = new Random(unchecked(opt.Seed + i * 7919 + r * 104_729));
                 var st = new SolverState(m, adjust);
                 // часть потоков продолжает лучший вариант, часть ищет с нуля — независимая проверка результата
-                var fresh = opt.Mode == SolveMode.Fresh && (r == 0 || r < 3 && i % 2 == 1);
+                var fresh = opt.Mode == SolveMode.Fresh && (r == 0 || !exact && r < 3 && i % 2 == 1);
                 if (fresh) Initialize(st, rng, null, false);
                 else Initialize(st, rng, seed, true);
                 Offer(st.Pos, st.Total, 0);
-                var t0 = adjust ? (i % 2 == 0 ? 900 : 250) : fresh ? 400 : i % 3 == 0 ? 160 : 60;
+                var t0 = adjust ? (i % 2 == 0 ? 900 : 250) : fresh ? (i % 2 == 0 ? 400 : 1_500) : i % 4 == 0 ? 900 : i % 4 == 2 ? 200 : 60;
                 scores[i] = Anneal(st, rng, sw, t0, roundStart, endAt, ct, Offer);
             }, CancellationToken.None)).ToArray();
 
@@ -124,6 +166,8 @@ public static class Solver
             }
             round++;
 
+            if (r == 0 && !adjust) Exact();
+
             var hardLeft = bestScore >= m.W.Hard;
             if (ct.IsCancellationRequested || sw.Elapsed >= opt.MaxTime) break;
             if (adjust && bestScore == 0) break;
@@ -131,7 +175,7 @@ public static class Solver
             // без накладок: хватит двух раундов почти без улучшений; с накладками ищем дольше
             stagnant = gain < (hardLeft ? 0.001 : 0.004) ? stagnant + 1 : 0;
             // раунды короткие (2–3 с): после двух пустых поиск бросал, хотя окно или запрет ещё можно было убрать
-            if (stagnant >= (hardLeft ? 5 : adjust ? 2 : 4)) break;
+            if (stagnant >= (hardLeft ? 5 : adjust || exact ? 2 : 4)) break;
             // независимые поиски сошлись к одной оценке — лучше вряд ли найдётся
             if (!hardLeft && round >= 6 && opt.Mode == SolveMode.Fresh && stagnant >= 2 &&
                 scores.Max() - scores.Min() < bestScore * 0.01) break;
@@ -148,6 +192,15 @@ public static class Solver
             Rounds = round,
             Elapsed = sw.Elapsed,
         };
+    }
+
+    /// <summary>Полная оценка готовой расстановки.</summary>
+    private static long Score(CompiledModel m, int[] pos)
+    {
+        var st = new SolverState(m, false);
+        for (var u = 0; u < pos.Length; u++) if (pos[u] >= 0) st.Place(u, pos[u]);
+        st.RecomputeAll();
+        return st.Total;
     }
 
     /// <summary>Показатели, понятные человеку: окна, сложные предметы в конце дня, повторы вразброс.</summary>

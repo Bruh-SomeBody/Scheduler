@@ -169,6 +169,8 @@ public static class MovePlanner
                 return (SlotFit.Conflict, L.F("Не можна: у {0} буде {1} уроків за день, а можна не більше {2}", cls.Name, n, m.ClassMax[ci]));
             if (n > 0 && a.ClassGaps(ci, d) < last - first + 1 - n)
                 warning ??= L.F("Можна, але у {0} з'явиться вікно ({1})", cls.Name, Week.DayShort[d]);
+            if (last >= m.ClassStart[ci] + m.ClassMax[ci] && set.Units.Any(u => st.Pos[u] >= 0 && st.Pos[u] / P == d && st.Pos[u] % P + m.Units[u].Length - 1 == last))
+                warning ??= L.F("Можна, але в класу {0} не більше {1} уроків на день, а це {2}-й", cls.Name, m.ClassMax[ci], last + 1);
         }
         }
 

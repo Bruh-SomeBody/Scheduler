@@ -129,6 +129,7 @@ public sealed class SolverState
         int P = M.Periods, D = M.Days, S = M.Slots;
         var start = M.ClassStart[c];
         var max = M.ClassMax[c];
+        var full = M.ClassFull[c];
         var thr = M.HardThreshold;
         var rules = M.SamePairs[c];
         var hours = M.SameHours[c];
@@ -152,10 +153,13 @@ public sealed class SolverState
                 if (first < 0) first = p;
                 last = p;
                 if (k > 1) cost += W.Hard * (k - 1);
+                var late = p - start - full + 1;
+                if (late > 0) cost += W.LateEnd * late * late;
                 for (var i = 0; i < k; i++)
                 {
                     var u = cell[i];
                     var ui = M.Units[u].For(c);
+                    if (p - start >= 6 && ui.Difficulty >= thr) cost += W.HardLast;
                     load += ui.Difficulty;
                     cost += W.Position * ui.Difficulty * p;
                     var s = same[ui.Subject];
@@ -216,7 +220,8 @@ public sealed class SolverState
                 // дыра посреди дня — окно; день со 2-го урока — дети просто приходят позже, это мягче
                 var gaps = last - first + 1 - n;
                 if (gaps > 0) cost += W.ClassGap * gaps;
-                if (first > start) cost += W.LateStart * (first - start);
+                if (first > start) cost += W.LateStart * (first - start) * (first - start);
+                if (last >= start + max) cost += W.PastMax * (last - start - max + 1);
                 if (n > max) cost += W.Hard * (n - max);
             }
             _dayLoad[d] = load;
@@ -227,6 +232,9 @@ public sealed class SolverState
 
         if (totalCount > 0)
         {
+            if (W.Uneven > 0)
+                for (var d = 0; d < D; d++)
+                    if (full - _dayCount[d] is > 0 and var miss) cost += W.Uneven * miss * miss;
             if (W.Balance > 0)
             {
                 var avg = totalCount / (double)D;

@@ -1,2 +1,1 @@
-# скрипты bash не работают с концами строк Windows
 *.sh text eol=lf

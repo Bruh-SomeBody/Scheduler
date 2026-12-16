@@ -1,18 +1,7 @@
-# сборка
 bin/
 obj/
 publish/
 installer/
 .vs/
 *.user
-
-# резервные копии — только на этом компьютере
-Backup*/
-
-# заметки для Claude: имена учителей и пути к личным файлам
-CLAUDE.md
-.claude/
-
-# расписания школ: личные данные
 *.scheduler
-*.raspisanie

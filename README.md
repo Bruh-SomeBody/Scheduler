@@ -67,6 +67,8 @@ publish\Scheduler.exe --selftest <output folder> --lang=en
 
 Translations are in `src/ScheduleCreator.Core/Localization`.
 
+The timetable is found with the CP-SAT solver from [Google OR-Tools](https://developers.google.com/optimization) (Apache 2.0) and refined by simulated annealing.
+
 ### Making a release
 
 1. Raise `<Version>` in `src/ScheduleCreator.App/ScheduleCreator.App.csproj`.

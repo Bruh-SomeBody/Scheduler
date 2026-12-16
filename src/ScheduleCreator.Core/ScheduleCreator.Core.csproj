@@ -13,6 +13,8 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" GeneratePathProperty="true" />
     <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <!-- точный решатель CP-SAT (Apache 2.0) -->
+    <PackageReference Include="Google.OrTools" Version="9.15.6755" />
   </ItemGroup>
 
   <ItemGroup>

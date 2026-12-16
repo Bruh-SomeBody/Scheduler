@@ -251,7 +251,8 @@ public static class Analyzer
             if (firstPer > m.ClassStart[c])
                 a.Issues.Add(new Issue
                 {
-                    Severity = IssueSeverity.Info, Kind = IssueKind.Gap, ClassId = cls.Id, Units = st.ClassCell(c, d * P + firstPer).ToList(),
+                    Severity = firstPer - m.ClassStart[c] >= 2 ? IssueSeverity.Warning : IssueSeverity.Info,
+                    Kind = IssueKind.Gap, ClassId = cls.Id, Units = st.ClassCell(c, d * P + firstPer).ToList(),
                     Text = L.F("{0}: {1} уроки з {2}-го", cls.Name, Week.DayIn(d), firstPer + 1),
                     Hint = L.T("Це не вікно: діти просто приходять пізніше."),
                 });
@@ -269,6 +270,13 @@ public static class Analyzer
                     Severity = IssueSeverity.Error, Kind = IssueKind.TooMany, ClassId = cls.Id, Units = lastUnits,
                     Text = L.F("{0}: {1} — {2} уроків, а можна не більше {3}", cls.Name, Week.DayShort[d], n, m.ClassMax[c]),
                     Hint = L.T("Перенесіть зайвий урок на інший день."),
+                });
+            else if (last >= m.ClassStart[c] + m.ClassMax[c])
+                a.Issues.Add(new Issue
+                {
+                    Severity = IssueSeverity.Warning, Kind = IssueKind.TooMany, ClassId = cls.Id, Units = lastUnits,
+                    Text = L.F("{0}: {1}-й урок {2}, а в класу їх не більше {3}", cls.Name, last + 1, Week.DayIn(d), m.ClassMax[c]),
+                    Hint = L.T("Перенесіть урок ближче до початку дня."),
                 });
         }
     }

@@ -11,7 +11,7 @@
     <AssemblyName>Scheduler</AssemblyName>
     <Product>Scheduler</Product>
     <AssemblyTitle>Scheduler — шкільний розклад</AssemblyTitle>
-    <Version>2.9.1</Version>
+    <Version>2.10.0</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <NoWarn>$(NoWarn);MVVMTK0045;MVVMTK0042</NoWarn>
   </PropertyGroup>
@@ -39,6 +39,8 @@
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\file.ico" />
+    <!-- среда Visual C++ для точного решателя (OR-Tools): на чистой Windows её может не быть -->
+    <Content Include="Native\*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

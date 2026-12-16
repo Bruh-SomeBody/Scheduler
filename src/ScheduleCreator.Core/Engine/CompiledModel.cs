@@ -58,10 +58,19 @@ public enum PairRule : byte { Never, Allowed, Wanted }
 
 public sealed class Weights
 {
-    public long Hard = 100_000;
-    public long ClassGap = 4_000;
-    /// <summary>Класс начинает день не с первого урока (за каждый пропущенный).</summary>
-    public long LateStart = 1_500;
+    /// <summary>Накладка. По нему же считается число накладок (оценка / Hard), поэтому больше суммы всех пожеланий.</summary>
+    public long Hard = 1_000_000;
+    public long ClassGap = 12_000;
+    /// <summary>Класс начинает день не с первого урока: × квадрат пропущенных — со 2-го терпимо, с 4-го уже плохо.</summary>
+    public long LateStart = 4_000;
+    /// <summary>Урок позже, чем нужно при ровной неделе: × квадрат лишних номеров. Прижимает уроки к первым и бережёт от 7-х.</summary>
+    public long LateEnd = 700;
+    /// <summary>День короче, чем при ровной неделе: × квадрат недостающих уроков. Иначе выходит 7 + 7 + 7 + 7 + 4 вместо 7 + 7 + 6 + 6 + 6.</summary>
+    public long Uneven;
+    /// <summary>Сложный предмет 7-м уроком и позже: дети уже не работают, туда — то, что полегче.</summary>
+    public long HardLast;
+    /// <summary>Урок с номером больше, чем разрешено классу: «не больше 6» значит и «без 7-го», даже если день начат позже.</summary>
+    public long PastMax = 200_000;
     public long TeacherOverMax = 6_000;
     /// <summary>Второй урок предмета в день, когда пары не разрешены.</summary>
     public long SameSubject;
@@ -97,18 +106,20 @@ public sealed class Weights
     public long ClassShortDay;
     /// <summary>Каждый день, когда учителю нужно приезжать.</summary>
     public long TeacherDay;
-    public long Undesired = 150;
+    public long Undesired = 900;
 
     public static Weights From(SchoolSettings s) => new()
     {
         // предмет, которому в «Предметах» запрещено два урока в день: это прямой запрет, а не пожелание.
         // При 600 он был дешевле любого другого правила, и решатель ставил физкультуру подряд.
-        SameSubject = 20_000,
+        SameSubject = 40_000,
         SwapSame = s.AvoidSameSubjectTwice ? 600 : 0,
-        // 600 было мало: в одной школе в 4 из 6 попыток предмет дважды в день вразброс; 3 000 — ни разу, окна (4 000) по-прежнему дороже
-        Apart = s.AvoidSameSubjectTwice ? 3_000 : 60,
+        // 600 было мало: в одной школе в 4 из 6 попыток предмет дважды в день вразброс; окно (12 000) по-прежнему дороже
+        Apart = s.AvoidSameSubjectTwice ? 6_000 : 60,
         Single = s.PreferPairs ? 170 : 0,
         Position = s.HardSubjectsInMorning ? 2 : 0,
+        Uneven = s.BalanceLessonCount ? 2_500 : 0,
+        HardLast = s.HardSubjectsInMorning ? 1_200 : 0,
         Load = s.BalanceDailyDifficulty ? 1.5 : 0,
         Balance = s.BalanceLessonCount ? 60 : 0,
         HardInRow = s.AvoidHardInRow ? 10 : 0,
@@ -116,7 +127,7 @@ public sealed class Weights
         SwapNextDay = s.SpreadSubjectOverWeek ? 60 : 0,
         KinSpread = s.SpreadSubjectOverWeek ? 150 : 0,
         SwapThreeDays = s.SpreadSubjectOverWeek ? 500 : 0,
-        TeacherGap = s.MinimizeTeacherGaps ? 80 : 2,
+        TeacherGap = s.MinimizeTeacherGaps ? 200 : 2,
         ShortDay = s.AvoidShortDays ? 420 : 0,
         ClassShortDay = s.BalanceLessonCount || s.AvoidShortDays ? 6_000 : 0,
         TeacherDay = s.AvoidShortDays ? 50 : 0,
@@ -143,6 +154,8 @@ public sealed class CompiledModel
 
     public int[] ClassStart = [];
     public int[] ClassMax = [];
+    /// <summary>Сколько уроков в день занято у класса каждый день при ровной неделе (часы / дни, вниз).</summary>
+    public int[] ClassFull = [];
     public int[] TeacherMax = [];
     public int[][] TeacherAvail = [];
     public int[] RoomCap = [];
@@ -356,6 +369,7 @@ public sealed class CompiledModel
         m.KinDays = m.Classes.Select((_, c) => Enumerable.Range(0, m.Kins.Count).Select(g => Math.Min(m.Days,
             Enumerable.Range(0, m.Subjects.Count).Where(s => kinOf[s] == g).Sum(s => m.Pairs[c][s] == PairRule.Wanted ? (m.SubjHours[c][s] + 1) / 2 : m.SubjHours[c][s]))).ToArray()).ToArray();
         m.JoinSwaps();
+        m.ClassFull = m.Classes.Select((_, c) => m.Units.Where(u => u.Classes.Contains(c)).Sum(u => u.Length) / m.Days).ToArray();
         m.ClassUnits = Enumerable.Range(0, m.Classes.Count)
             .Select(c => m.Units.Where(u => u.Classes.Contains(c)).Select(u => u.Index).ToArray()).ToArray();
         return m;
